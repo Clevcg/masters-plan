@@ -67,6 +67,7 @@ select.chip { appearance: auto; font: inherit; font-size: 14px; color: var(--ink
 .mapbox .dot.dim circle.core { fill: var(--muted); }
 .mapbox .dot.dim circle.halo { opacity: 0; }
 .mapbox .dot.active circle.core { fill: var(--star); }
+.mapbox .dot .leader { stroke: var(--muted, #888); stroke-width: .8; pointer-events: none; }
 .mapbox .dot text { font-size: 11px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 .mapbox .dot:focus { outline: none; }
 .mapbox .dot:focus-visible circle.core { stroke: var(--ink); stroke-width: 2; }
@@ -307,15 +308,21 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
     });
     const inView = new Set(list.map((p) => p.cityKey));
     const allCities = [...new Set(P.filter((p) => p.region === state.region).map((p) => p.cityKey))];
-    const labelPos = { nyc: "l", bologna: "l", pisa: "l", budapest: "l", fairfax: "l", glasgow: "l", aberdeen: "t", auckland: "l", londonon: "t", calgary: "b", chicago: "b", bloomington: "l", dundee: "r", stockholm: "l", helsinki: "l" };
+    // "l" / "r" / "t" / "b" — сторона подписи; объект — выноска с линией (для плотных кластеров)
+    const labelPos = { nyc: "r", newbrunswick: { dx: 16, dy: 30, a: "start" }, pittsburgh: "t", columbus: { dx: 0, dy: 44, a: "middle" }, eastlansing: { dx: -14, dy: -30, a: "end" }, loughborough: "l", bologna: { dx: 26, dy: 10, a: "start" }, pisa: "l", budapest: "l", fairfax: "l", glasgow: "l", aberdeen: "t", auckland: "l", londonon: "t", calgary: "b", chicago: "b", bloomington: "l", dundee: "r", stockholm: "l", helsinki: "l",
+      aachen: "b", leiden: { dx: -22, dy: -30, a: "end" }, amsterdam: { dx: 0, dy: -42, a: "middle" }, nijmegen: { dx: 30, dy: 16, a: "start" }, eindhoven: { dx: -18, dy: 24, a: "end" } };
     allCities.forEach((key) => {
       const c = C[key]; const [x, y] = proj(v, c.lon, c.lat);
       const n = P.filter((p) => p.cityKey === key && inView.has(key) && list.includes(p)).length;
       const cls = ["dot", inView.has(key) ? "" : "dim", state.city === key ? "active" : ""].join(" ");
       const pos = labelPos[key] || "r";
+      const label = `${esc(c.name)}${n > 1 ? " · " + n : ""}`;
+      const textEl = typeof pos === "object"
+        ? `<line class="leader" x1="${x}" y1="${y}" x2="${x + pos.dx}" y2="${y + pos.dy}"/><text x="${x + pos.dx}" y="${y + pos.dy + (pos.dy < 0 ? -3 : 10)}" text-anchor="${pos.a}">${label}</text>`
+        : `<text x="${pos === "l" ? x - 10 : pos === "r" ? x + 10 : x}" y="${pos === "t" ? y - 12 : pos === "b" ? y + 22 : y + 4}" text-anchor="${pos === "l" ? "end" : pos === "r" ? "start" : "middle"}">${label}</text>`;
       out += `<g class="${cls}" data-city="${key}" tabindex="0" role="button" aria-label="${esc(c.name)}: ${n} вуз(а)">
-        <circle class="halo" cx="${x}" cy="${y}" r="13"/><circle class="core" cx="${x}" cy="${y}" r="6.5"/>
-        <text x="${pos === "l" ? x - 10 : pos === "r" ? x + 10 : x}" y="${pos === "t" ? y - 12 : pos === "b" ? y + 22 : y + 4}" text-anchor="${pos === "l" ? "end" : pos === "r" ? "start" : "middle"}">${esc(c.name)}${n > 1 ? " · " + n : ""}</text></g>`;
+        ${typeof pos === "object" ? textEl.split("<text")[0] : ""}<circle class="halo" cx="${x}" cy="${y}" r="13"/><circle class="core" cx="${x}" cy="${y}" r="6.5"/>
+        ${typeof pos === "object" ? "<text" + textEl.split("<text")[1] : textEl}</g>`;
     });
     svg.innerHTML = out;
     $("cityChips").innerHTML = allCities.map((key) =>
