@@ -380,6 +380,453 @@ window.PROGRAMS = [
     chanceWhy: "Высокий конкурс, требования не проверены.",
     sources: [{ t: "Сроки подачи", u: "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/~bsottx/Bewerbungs-und-Einschreibefrist/lidx/1/" }],
     unverified: "Программа, требования, MOI."
+  },
+
+  // ---------- США: второй круг проверки ----------
+  {
+    id: "orst", region: "us", city: "Корваллис", cityKey: "corvallis", country: "США",
+    uni: "Oregon State University", top: true,
+    programs: [
+      { name: "MS Artificial Intelligence", best: true },
+      { name: "MS Computer Science" }
+    ],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "Средний балл B (3.0 из 4.0) за последние два года бакалавриата",
+      "GRE не нужен",
+      "IELTS 6.5 (Казахстана нет в списке стран без теста)"
+    ],
+    deadlines: [{ date: "2027-01-05", label: "MS, Fall 2027 — приоритетный срок", estimate: false }],
+    money: "Стоимость обучения не подтверждена. Оплата — через «Болашак».",
+    why: "Отдельная магистратура именно по AI, без GRE, порог считают только по последним двум годам. Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Подходите, если средний балл за последние два года не ниже 3.0. Риск — срок 05.01 раньше январского IELTS.",
+    sources: [
+      { t: "MS Artificial Intelligence", u: "https://engineering.oregonstate.edu/academics/programs/artificial-intelligence/graduate" },
+      { t: "MS Computer Science", u: "https://engineering.oregonstate.edu/academics/programs/computer-science/graduate" },
+      { t: "Английский для иностранцев", u: "https://gradadmissions.oregonstate.edu/international-students" }
+    ],
+    unverified: "Стоимость, сбор за заявку, принимают ли после приоритетного срока."
+  },
+  {
+    id: "isu", region: "us", city: "Эймс", cityKey: "ames", country: "США",
+    uni: "Iowa State University", top: false,
+    programs: [{ name: "MS Computer Science", best: true }],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "Успешные абитуриенты — средний балл около B (3.0 из 4.0)",
+      "GRE: после зачисления нужен, если не одобрено освобождение (условия: GPA от 3.0 и не больше трёх «C» по CS/математике)",
+      "IELTS 6.5",
+      "Сбор за заявку $100"
+    ],
+    deadlines: [{ date: "2027-06-01", label: "Fall (в прошлом цикле — 01.06.2026; на 2027 не опубликовано)", estimate: true }],
+    money: "Сбор $100. Стоимость обучения не подтверждена. Оплата — через «Болашак».",
+    why: "Поздний срок подачи — удобно под цикл «Болашака». Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Освобождение от GRE не гарантировано, конкурс по оценкам.",
+    sources: [
+      { t: "MS Computer Science", u: "https://www.cs.iastate.edu/graduate-studies/ms-computer-science" },
+      { t: "Требования и сроки", u: "https://www.cs.iastate.edu/graduate-studies/masters-application-requirements" },
+      { t: "Правила GRE", u: "https://www.cs.iastate.edu/gre-requirement" },
+      { t: "Английский", u: "https://www.grad-college.iastate.edu/prospective/english-requirements/" }
+    ],
+    unverified: "Срок на Fall 2027, стоимость обучения."
+  },
+  {
+    id: "ttu", region: "us", city: "Лаббок", cityKey: "lubbock", country: "США",
+    uni: "Texas Tech University", top: false,
+    programs: [{ name: "MS Computer Science", best: true }],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "IELTS Academic 6.5 (Казахстана нет в списке стран без теста)",
+      "Минимальный GPA и GRE на странице не указаны"
+    ],
+    deadlines: [{ date: "2027-01-15", label: "Рекомендуемый срок для иностранцев (у программы приём rolling, год не указан)", estimate: true }],
+    money: "Сбор $75. Стоимость обучения не подтверждена. Оплата — через «Болашак».",
+    why: "Приём по мере поступления заявок, без жёсткого дедлайна. Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Порог по GPA не опубликован — шанс оценить точнее нельзя.",
+    sources: [
+      { t: "MS Computer Science", u: "https://www.depts.ttu.edu/cs/grad/ms-cs/index.php" },
+      { t: "Подача для иностранцев", u: "https://www.ttu.edu/admissions/graduate/how-to-apply/international-students.php" },
+      { t: "Английский", u: "https://www.depts.ttu.edu/admissions/international/admission/englishproof.php" }
+    ],
+    unverified: "GPA, GRE, стоимость обучения."
+  },
+  {
+    id: "uh", region: "us", city: "Хьюстон", cityKey: "houston", country: "США",
+    uni: "University of Houston", top: false,
+    programs: [{ name: "MS Computer Science", best: true }],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "IELTS Academic 6.5 (диплом из Казахстана не освобождает)",
+      "Минимальный GPA для поступления не указан"
+    ],
+    deadlines: [{ date: "2027-01-15", label: "Fall, для иностранцев (год не указан)", estimate: true }],
+    money: "Сбор $80. Стоимость обучения не подтверждена. Оплата — через «Болашак».",
+    why: "Большой город, сильная индустрия. Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Порог по GPA и правила GRE не опубликованы.",
+    sources: [
+      { t: "MS Computer Science", u: "https://www.uh.edu/nsm/computer-science/graduate/masters/" },
+      { t: "Сроки", u: "https://www.uh.edu/graduate-school/admissions/contacts-and-deadlines/" },
+      { t: "Английский", u: "https://www.uh.edu/graduate-school/admissions/international-applicants/english-proficiency/" },
+      { t: "Как подать", u: "https://www.uh.edu/graduate-school/admissions/how-to-apply/" }
+    ],
+    unverified: "GRE, стоимость обучения."
+  },
+  {
+    id: "ucf", region: "us", city: "Орландо", cityKey: "orlando", country: "США",
+    uni: "University of Central Florida", top: false,
+    programs: [{ name: "MS Computer Science", best: true }],
+    funding: "paid", bolashak: true, moi: "likely",
+    requirements: [
+      "GRE обязателен",
+      "IELTS 7.0 / TOEFL 91 — не нужен при дипломе вуза с обучением на английском (уточнить)"
+    ],
+    deadlines: [{ date: "2027-01-15", label: "Fall 2027, иностранцы", estimate: false }],
+    money: "$1,276.48 за кредит (out-of-state), 30 кредитов. Оплата — через «Болашак».",
+    why: "Есть в списке «Болашака»; английский может засчитаться по диплому.",
+    chance: "low",
+    chanceWhy: "Нужен GRE, который ещё не сдан, а до срока месяц.",
+    sources: [
+      { t: "MS Computer Science", u: "https://www.ucf.edu/degree/computer-science-ms/" },
+      { t: "Сроки и требования 2027", u: "https://graduate.ucf.edu/2027-application-deadlines-and-requirements-masters/" }
+    ],
+    unverified: "Минимальный GPA, сбор за заявку."
+  },
+  {
+    id: "jhu", region: "us", city: "Балтимор", cityKey: "baltimore", country: "США",
+    uni: "Johns Hopkins University", top: false,
+    programs: [{ name: "MSE Computer Science (есть AI-трек)", best: true }],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "GRE не нужен",
+      "IELTS от 7.0 / TOEFL от 100",
+      "Сильнее всего смотрят оценки по CS за последние два года",
+      "2 рекомендации, мотивационное письмо, CV"
+    ],
+    deadlines: [{ date: "2027-02-15", label: "Fall 2027", estimate: false }],
+    money: "$68,670 в год (год на странице не указан). Сбор за заявку на Fall 2027 не берут. Оплата — через «Болашак».",
+    why: "Топ-вуз из списка «Болашака», AI-трек; высокий конкурс — вариант «мечта».",
+    chance: "low",
+    chanceWhy: "Очень сильный конкурс; нужен IELTS 7.0.",
+    sources: [
+      { t: "MSE Computer Science", u: "https://www.cs.jhu.edu/academic-programs/graduate-studies/mse-programs/" },
+      { t: "Требования", u: "https://www.cs.jhu.edu/academic-programs/graduate-studies/masters-computer-science/admissions/" },
+      { t: "FAQ", u: "https://www.cs.jhu.edu/academic-programs/graduate-studies/masters-computer-science/mse-faqs/" }
+    ],
+    unverified: "Освобождение от IELTS по диплому на английском."
+  },
+
+  // ---------- Канада ----------
+  {
+    id: "calgary", region: "us", city: "Калгари", cityKey: "calgary", country: "Канада",
+    uni: "University of Calgary", top: true,
+    programs: [{ name: "Master of Data Science and Analytics (MDSA), 12 месяцев, со стажировкой", best: true }],
+    funding: "paid", bolashak: true, moi: "unknown",
+    requirements: [
+      "GPA от 3.0 из 4.0 за последние два года учёбы",
+      "Курсы по программированию, статистике и матанализу/линейной алгебре — каждый на B и выше",
+      "Английский — по правилам Faculty of Science (не проверено)"
+    ],
+    deadlines: [{ date: "2027-03-01", label: "Сентябрь, иностранцы (год не указан)", estimate: true }],
+    money: "Стоимость не подтверждена. Оплата — через «Болашак».",
+    why: "Короткая практическая программа по Data Science, порог считают по последним двум годам. Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Подходите, если средний балл за последние два года от 3.0 и профильные курсы не ниже B.",
+    sources: [{ t: "MDSA", u: "https://grad.ucalgary.ca/future-students/graduate/discover-opportunities/explore-programs/data-science-and-analytics-mdsa-course" }],
+    unverified: "Английский, стоимость, сбор за заявку."
+  },
+  {
+    id: "western", region: "us", city: "Лондон (Онтарио)", cityKey: "londonon", country: "Канада",
+    uni: "Western University", top: false,
+    programs: [
+      { name: "MSc Computer Science (course-based)", best: true },
+      { name: "Master of Data Analytics" }
+    ],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "MSc CS: средний балл не ниже 78% (B+)",
+      "IELTS Academic 6.5, каждая часть не ниже 6",
+      "MDA: математика, статистика и программирование в бакалавриате; возможно собеседование"
+    ],
+    deadlines: [
+      { date: "2027-01-31", label: "Master of Data Analytics — последний срок для иностранцев (год не указан)", estimate: true },
+      { date: "2027-02-15", label: "MSc CS — для иностранцев (год не указан)", estimate: true }
+    ],
+    money: "Стоимость не подтверждена. Оплата — через «Болашак».",
+    why: "Есть вариант без диссертации (по курсам). Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Порог 78%: всё зависит от того, как вуз переведёт казахстанскую шкалу.",
+    sources: [
+      { t: "MSc Computer Science", u: "https://grad.uwo.ca/admissions/program.cfm?p=37" },
+      { t: "Master of Data Analytics", u: "https://grad.uwo.ca/admissions/program.cfm?p=272" }
+    ],
+    unverified: "Стоимость, сбор за заявку, требования MDA к английскому."
+  },
+  {
+    id: "dal", region: "us", city: "Галифакс", cityKey: "halifax", country: "Канада",
+    uni: "Dalhousie University", top: false,
+    programs: [{ name: "Master of Applied Computer Science (MACSc), со стажировкой", best: true }],
+    funding: "paid", bolashak: true, moi: "likely",
+    requirements: [
+      "GPA от 3.0, важнее технические курсы",
+      "IELTS 7 / TOEFL 92 — «если требуется»",
+      "Обязательное собеседование"
+    ],
+    deadlines: [{ date: "2027-04-01", label: "Сентябрь, иностранцы (год не указан)", estimate: true }],
+    money: "Стоимость не указана. Оплата — через «Болашак».",
+    why: "Прикладная программа со стажировкой и поздним сроком подачи. Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Помогут проекты и собеседование; смотрят прежде всего технические курсы.",
+    sources: [{ t: "MACSc", u: "https://www.dal.ca/academics/programs/graduate/applied-computer-science.html" }],
+    unverified: "Когда IELTS не нужен, стоимость, сбор за заявку."
+  },
+
+  // ---------- Великобритания: второй круг ----------
+  {
+    id: "abdn", region: "eu", city: "Абердин", cityKey: "aberdeen", country: "Великобритания",
+    uni: "University of Aberdeen", top: true,
+    programs: [{ name: "MSc Artificial Intelligence (12 месяцев)", best: true }],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "Диплом по Computing Science на уровне 2:2",
+      "Таблица для Казахстана (шкала 4.0): 2:2 = 2.80–3.19, 2:1 = 3.20–3.66",
+      "Python, алгоритмы, структуры данных",
+      "IELTS 6.5 (Writing 6.0, остальные части 5.5)"
+    ],
+    deadlines: [{ date: "2027-08-01", label: "Сентябрь 2027 — желательно подать тем, кому нужна виза", estimate: false }],
+    money: "£26,250 за 2027/28; с Aberdeen Global Scholarship (£8,000) — £18,250. Оплата — через «Болашак».",
+    why: "Официальная таблица для Казахстана — сразу видно, проходите ли вы. Годичная программа, поздний срок. Есть в списке «Болашака».",
+    chance: "high",
+    chanceWhy: "Нужен уровень 2:2; по таблице вуза для Казахстана профиль подходит.",
+    sources: [
+      { t: "MSc Artificial Intelligence", u: "https://www.abdn.ac.uk/study/postgraduate-taught/degree-programmes/1034/artificial-intelligence/" },
+      { t: "Требования для Казахстана", u: "https://www.abdn.ac.uk/study/international/country-territory/kazakhstan/entry/" },
+      { t: "Английский", u: "https://www.abdn.ac.uk/study/international/english/postgraduate-english-requirements/" },
+      { t: "Сроки на сентябрь", u: "https://www.abdn.ac.uk/study/postgraduate-taught/dates/september-dates/" }
+    ],
+    unverified: ""
+  },
+  {
+    id: "lboro", region: "eu", city: "Лафборо", cityKey: "loughborough", country: "Великобритания",
+    uni: "Loughborough University", top: true,
+    programs: [
+      { name: "MSc Artificial Intelligence", best: true },
+      { name: "MSc Computer Science" },
+      { name: "MSc Data Science" }
+    ],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "2:2 по компьютерной специальности, пройдены курсы программирования",
+      "Таблица для Казахстана (шкала 4.0): 2:1 = 3.0, 2:2 = 2.6",
+      "IELTS 6.5, каждая часть не ниже 6.0"
+    ],
+    deadlines: [],
+    money: "£31,750 за 2027/28. Оплата — через «Болашак».",
+    why: "Мягкий перевод казахстанской шкалы: для 2:2 достаточно 2.6 из 4.0. Есть в списке «Болашака».",
+    chance: "high",
+    chanceWhy: "По таблице вуза проходите с запасом; нужен IELTS 6.5 без частей ниже 6.0.",
+    sources: [
+      { t: "MSc Artificial Intelligence (и таблица для Казахстана)", u: "https://www.lboro.ac.uk/study/postgraduate/masters-degrees/artificial-intelligence/" },
+      { t: "Английский", u: "https://www.lboro.ac.uk/international/applicants/english/" }
+    ],
+    unverified: "Срок подачи для иностранцев."
+  },
+  {
+    id: "dundee", region: "eu", city: "Данди", cityKey: "dundee", country: "Великобритания",
+    uni: "University of Dundee", top: false,
+    programs: [{ name: "MSc Artificial Intelligence (12 месяцев)", best: true }],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "2:2 по computing, IT, software engineering или близкой специальности",
+      "IELTS 6.5 (Writing 6.0, Speaking 6.0, Listening и Reading 5.5)"
+    ],
+    deadlines: [],
+    money: "£23,700 в год (год на странице не указан). Оплата — через «Болашак».",
+    why: "Старты в сентябре 2027 и январе 2028 — запасной вариант, если «Болашак» не успеет к осени. Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Нужен уровень 2:2, но перевод казахстанского GPA у этого вуза не найден.",
+    sources: [
+      { t: "MSc Artificial Intelligence", u: "https://www.dundee.ac.uk/postgraduate/artificial-intelligence" },
+      { t: "Требования", u: "https://www.dundee.ac.uk/postgraduate/artificial-intelligence/entry-requirements" },
+      { t: "Стоимость", u: "https://www.dundee.ac.uk/postgraduate/artificial-intelligence/fees-and-funding" }
+    ],
+    unverified: "Перевод GPA для Казахстана, срок подачи."
+  },
+
+  // ---------- Нидерланды, Скандинавия, Италия, Венгрия ----------
+  {
+    id: "twente", region: "eu", city: "Энсхеде", cityKey: "enschede", country: "Нидерланды",
+    uni: "University of Twente", top: false,
+    programs: [{ name: "MSc Computer Science (2 года)", best: true }],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "Если страны нет в таблице — средний балл не ниже 70% от максимума",
+      "В бакалавриате: от 60 ECTS по CS, от 20 ECTS математики, от 15 ECTS исследовательских проектов",
+      "IELTS 6.5, каждая часть не ниже 6.0",
+      "Сбор за заявку €100; обязательная проверка соответствия на сайте"
+    ],
+    deadlines: [{ date: "2027-05-01", label: "Сентябрь, граждане вне ЕЭЗ (год не указан)", estimate: true }],
+    money: "Сбор €100. Стоимость обучения не подтверждена. Есть поиск стипендий вуза. Оплата — через «Болашак».",
+    why: "Сильная техническая школа, поздний срок. Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Порог по оценкам мягкий (70%); риск — набрать нужные кредиты по исследовательским проектам.",
+    sources: [
+      { t: "MSc Computer Science", u: "https://www.utwente.nl/en/education/master/programmes/computer-science/" },
+      { t: "Требования для иностранцев", u: "https://www.utwente.nl/en/education/master/programmes/computer-science/admission/admission-international/" },
+      { t: "Сроки", u: "https://www.utwente.nl/en/education/master/application-admission/master-deadlines/" },
+      { t: "Стипендии", u: "https://www.utwente.nl/en/education/scholarship-finder/?edutype=ACADEMIC_MASTER" }
+    ],
+    unverified: "Стоимость, правило для Казахстана в таблице, стипендия для Казахстана."
+  },
+  {
+    id: "helsinki", region: "eu", city: "Хельсинки", cityKey: "helsinki", country: "Финляндия",
+    uni: "University of Helsinki", top: false,
+    programs: [{ name: "Магистратура Computer Science / Data Science (страницы программ не проверены)", best: true }],
+    funding: "paid", bolashak: true, moi: "unknown",
+    requirements: ["Требования программ не проверены"],
+    deadlines: [{ date: "2027-01-19", label: "Приём заявок 05–19.01.2027 (международные программы)", estimate: false }],
+    money: "€13,000 / €15,000 / €18,000 в год в зависимости от программы. Стипендии вуза — скидка 50% или 100% на обучение (чаще 50%). Оплата — через «Болашак».",
+    why: "Сильный европейский вуз с собственными стипендиями. Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Требования программ не проверены; риск — IELTS нужен уже к 19.01.",
+    sources: [
+      { t: "Подача на магистратуру", u: "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes" },
+      { t: "Стоимость и стипендии", u: "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme" }
+    ],
+    unverified: "Требования программ, английский, сбор за заявку."
+  },
+  {
+    id: "kth", region: "eu", city: "Стокгольм", cityKey: "stockholm", country: "Швеция",
+    uni: "KTH Royal Institute of Technology", top: false,
+    programs: [
+      { name: "MSc Machine Learning", best: true },
+      { name: "MSc Computer Science" }
+    ],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "Бакалавриат, равный шведскому; выпускники 2027 года могут подавать",
+      "IELTS 6.5, каждая часть не ниже 5.5 (обучение на английском в Казахстане не засчитывается)",
+      "Конкурсный отбор по баллам 1–75: оценки, вуз, английский, мотивация"
+    ],
+    deadlines: [
+      { date: "2027-01-15", label: "Заявка на universityadmissions.se", estimate: false },
+      { date: "2027-02-01", label: "Документы и сбор SEK 900", estimate: false }
+    ],
+    money: "Большинство двухлетних программ — около SEK 385,000 за весь срок. Есть KTH Scholarship. Оплата — через «Болашак».",
+    why: "Один из сильнейших технических вузов Европы, программа по машинному обучению. Есть в списке «Болашака».",
+    chance: "low",
+    chanceWhy: "Берут около 31% подходящих кандидатов; очень высокий конкурс по оценкам.",
+    sources: [
+      { t: "Как подать", u: "https://www.kth.se/en/studies/master/admissions/how-to-apply-for-masters-studies-1.68487" },
+      { t: "Требования", u: "https://www.kth.se/en/studies/master/admissions/entry-requirements-for-master-s-studies-1.6915" },
+      { t: "Стоимость", u: "https://www.kth.se/en/studies/master/admissions/application-and-tuition-fees-for-master-s-studies-1.65817" },
+      { t: "Английский (UA)", u: "https://www.universityadmissions.se/en/entry-requirements/english-language-requirements/" },
+      { t: "Документы из Казахстана (UA)", u: "https://www.universityadmissions.se/en/apply-to-masters/provide-application-documents-masters/country-instructions/kazakhstan/" }
+    ],
+    unverified: "Точная стоимость программ ML и CS."
+  },
+  {
+    id: "sapienza", region: "eu", city: "Рим", cityKey: "rome", country: "Италия",
+    uni: "Sapienza University of Rome", top: false,
+    programs: [
+      { name: "MSc Artificial Intelligence and Robotics", best: true },
+      { name: "MSc Data Science" }
+    ],
+    funding: "income", bolashak: true, moi: "unknown",
+    requirements: [
+      "Бакалавриат от 3 лет по профильной специальности",
+      "Английский или итальянский на уровне B2",
+      "Предварительный отбор: €30 за заявку, не больше 2 заявок"
+    ],
+    deadlines: [{ date: "2027-05-15", label: "Предотбор для граждан вне ЕС (в цикле 2026/27 — 15.05.2026)", estimate: true }],
+    money: "Обучение €300–1,500 в год в зависимости от страны проживания.",
+    why: "Очень дёшево даже без стипендии. Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Требования конкретных программ и сроки 2027/28 ещё не опубликованы.",
+    sources: [
+      { t: "Поступление для иностранцев", u: "https://www.uniroma1.it/en/pagina/applying-sapienza-international-student" },
+      { t: "Приём 2026/27 (сроки прошлого цикла)", u: "https://www.uniroma1.it/en/pagina/international-admissions-2026-2027" }
+    ],
+    unverified: "Страницы программ, минимальный балл, IELTS, сроки 2027/28."
+  },
+  {
+    id: "szeged", region: "eu", city: "Сегед", cityKey: "szeged", country: "Венгрия",
+    uni: "University of Szeged", top: false,
+    programs: [{ name: "MSc Computer Science", best: true }],
+    funding: "full", bolashak: true, moi: "unknown",
+    requirements: [
+      "Бакалавриат по CS или близкой специальности",
+      "IELTS 5.5 / TOEFL iBT 72",
+      "Онлайн-собеседование и две рекомендации"
+    ],
+    deadlines: [{ date: "2027-01-15", label: "Stipendium Hungaricum", estimate: false }],
+    money: "Через Stipendium Hungaricum — бесплатно. Без стипендии — €4,100 за семестр, сбор €79 и вступительный экзамен €100.",
+    why: "Самый низкий порог по английскому; есть и в Stipendium Hungaricum, и в списке «Болашака».",
+    chance: "high",
+    chanceWhy: "Требования мягкие, профиль подходит.",
+    sources: [
+      { t: "MSc Computer Science", u: "https://www.u-szeged.hu/english/study-programmes/computer-science-msc" },
+      { t: "Стоимость", u: "https://www.u-szeged.hu/english/admissions/tuition-fees" },
+      { t: "Stipendium Hungaricum 2027/28 (PDF)", u: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf" }
+    ],
+    unverified: "Страница программы давно не обновлялась — проверить в заявке SH."
+  },
+
+  // ---------- Австралия и Новая Зеландия ----------
+  {
+    id: "curtin", region: "oc", city: "Перт", cityKey: "perth", country: "Австралия",
+    uni: "Curtin University", top: true,
+    programs: [
+      { name: "Master of Artificial Intelligence (1 год)", best: true },
+      { name: "Master of Computing, специализация AI (2 года)" }
+    ],
+    funding: "paid", bolashak: true, moi: "unknown",
+    requirements: [
+      "Master of AI: 4-летний бакалавриат по IT / Computational Science / Engineering",
+      "IELTS Academic 6.0, каждая часть не ниже 6.0",
+      "Минимальный балл на странице не указан"
+    ],
+    deadlines: [
+      { date: "2027-07-01", label: "Семестр 2 2027 — конец подачи", estimate: false },
+      { date: "2028-01-27", label: "Семестр 1 2028 — конец подачи", estimate: false }
+    ],
+    money: "Стоимость для иностранцев не подтверждена (на странице только цена для граждан Австралии). Оплата — через «Болашак».",
+    why: "Годичная AI-магистратура для 4-летних дипломов, самый низкий IELTS среди сильных вариантов, старт в феврале 2028 удобен под «Болашак». Есть в списке «Болашака».",
+    chance: "high",
+    chanceWhy: "Подходите по типу диплома, порог по баллу не указан, IELTS 6.0.",
+    sources: [
+      { t: "Master of Artificial Intelligence", u: "https://curtin.edu.au/study/offering/course-pg-master-of-artificial-intelligence--mc-aintl/" },
+      { t: "Master of Computing", u: "https://www.curtin.edu.au/study/offering/course-pg-master-of-computing--mc-comp/" },
+      { t: "Английский", u: "https://www.curtin.edu.au/study/applying/english-language-requirements/" }
+    ],
+    unverified: "Стоимость для иностранцев, освобождение от IELTS."
+  },
+  {
+    id: "auckland", region: "oc", city: "Окленд", cityKey: "auckland", country: "Новая Зеландия",
+    uni: "University of Auckland", top: false,
+    programs: [
+      { name: "Master of Data Science", best: true },
+      { name: "Master of Artificial Intelligence" }
+    ],
+    funding: "paid", bolashak: true, moi: "no",
+    requirements: [
+      "Средний балл по шкале вуза (GPE) от 4.0 — перевод казахстанского GPA не проверен",
+      "Data Science (180 баллов): CS + статистика в бакалавриате",
+      "IELTS 6.5, каждая часть не ниже 6.0"
+    ],
+    deadlines: [{ date: "2027-07-04", label: "Master of Data Science, старт 19.07.2027", estimate: false }],
+    money: "2027: Data Science — NZ$58,258 в год, AI — около NZ$57,292 в год, плюс сбор на студенческие услуги. Оплата — через «Болашак».",
+    why: "Сильнейший вуз Новой Зеландии; старт AI в феврале 2028 совпадает с циклом «Болашака». Есть в списке «Болашака».",
+    chance: "mid",
+    chanceWhy: "Неизвестно, как вуз переведёт казахстанский GPA в GPE.",
+    sources: [
+      { t: "Master of Data Science", u: "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-data-science-mdats.html" },
+      { t: "Master of AI", u: "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-artificial-intelligence--mai-.html" }
+    ],
+    unverified: "Перевод GPA в GPE, срок подачи на 2028."
   }
 ];
 
@@ -398,7 +845,26 @@ window.CITIES = {
   bologna: { name: "Болонья", lon: 11.34, lat: 44.49 },
   pisa: { name: "Пиза", lon: 10.4, lat: 43.72 },
   glasgow: { name: "Глазго", lon: -4.25, lat: 55.86 },
-  aachen: { name: "Ахен", lon: 6.08, lat: 50.78 }
+  aachen: { name: "Ахен", lon: 6.08, lat: 50.78 },
+  corvallis: { name: "Корваллис", lon: -123.28, lat: 44.56 },
+  ames: { name: "Эймс", lon: -93.62, lat: 42.03 },
+  lubbock: { name: "Лаббок", lon: -101.85, lat: 33.58 },
+  houston: { name: "Хьюстон", lon: -95.37, lat: 29.76 },
+  orlando: { name: "Орландо", lon: -81.38, lat: 28.54 },
+  baltimore: { name: "Балтимор", lon: -76.61, lat: 39.29 },
+  calgary: { name: "Калгари", lon: -114.07, lat: 51.05 },
+  londonon: { name: "Лондон (Онт.)", lon: -81.25, lat: 42.98 },
+  halifax: { name: "Галифакс", lon: -63.58, lat: 44.65 },
+  aberdeen: { name: "Абердин", lon: -2.1, lat: 57.15 },
+  dundee: { name: "Данди", lon: -2.97, lat: 56.46 },
+  loughborough: { name: "Лафборо", lon: -1.2, lat: 52.77 },
+  enschede: { name: "Энсхеде", lon: 6.89, lat: 52.22 },
+  helsinki: { name: "Хельсинки", lon: 24.94, lat: 60.17 },
+  stockholm: { name: "Стокгольм", lon: 18.07, lat: 59.33 },
+  rome: { name: "Рим", lon: 12.5, lat: 41.9 },
+  szeged: { name: "Сегед", lon: 20.15, lat: 46.25 },
+  perth: { name: "Перт", lon: 115.86, lat: -31.95 },
+  auckland: { name: "Окленд", lon: 174.76, lat: -36.85 }
 };
 
 window.SCHOLARSHIPS = [
@@ -462,6 +928,25 @@ window.SCHOLARSHIPS = [
     sources: [{ t: "DSU — Пиза", u: "https://www.unipi.it/en/education/registration/enrolment-and-registration/enrolment-for-international-students/dsu-scholarship-university-of-pisa/" }]
   },
   {
+    name: "Global Korea Scholarship (GKS), магистратура",
+    type: "Государственная, Южная Корея",
+    covers: "Перелёт, обучение, курс корейского языка, ежемесячная стипендия.",
+    needs: "Гражданство не Кореи, возраст до 40 лет, средний балл от 80% за последнюю ступень, диплом бакалавра (в правилах — «окончил»).",
+    when: "Подача в феврале (год на странице не указан). Для выпускника июня 2027 реальнее цикл на 2028 — не подтверждено.",
+    sources: [{ t: "GKS — Study in Korea", u: "https://www.studyinkorea.go.kr/ko/plan/scholarship.do?tab=gks-tab1" }]
+  },
+  {
+    name: "MEXT (стипендия правительства Японии), Research Student",
+    type: "Государственная, Япония",
+    covers: "Освобождение от платы за обучение и стипендия (суммы не подтверждены).",
+    needs: "Рекомендация посольства Японии или японского вуза. Подача бесплатная.",
+    when: "Через вуз (university recommendation) для приезда в октябре 2027: вуз подаёт документы 19.02–04.03.2027 — договариваться с японским вузом заранее. Сроки через посольство — не подтверждено.",
+    sources: [
+      { t: "MEXT — как получить", u: "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1373897.htm" },
+      { t: "MEXT — набор через вузы 2027", u: "https://www.mext.go.jp/a_menu/koutou/ryugaku/1423055_00025.htm" }
+    ]
+  },
+  {
     name: "DAAD",
     type: "Германия",
     covers: "—",
@@ -489,9 +974,12 @@ window.PLAN = [
     "Arizona State: подать до приоритетного срока 31.12 (если успеваете)"
   ]},
   { month: "Январь 2027", items: [
-    "Сдать IELTS",
-    "15.01 — Stipendium Hungaricum (с декларацией о дипломе)",
-    "15.01 — Boston University (приоритетный), UIC (рекомендуемый)",
+    "Сдать IELTS как можно раньше в январе",
+    "05.01 — Oregon State (приоритетный срок; если IELTS не готов — уточнить у вуза)",
+    "15.01 — Stipendium Hungaricum (ELTE / Debrecen / Szeged, с декларацией о дипломе)",
+    "15.01 — Boston University (приоритетный), UIC (рекомендуемый), KTH, UCF; Houston и Texas Tech (оценка)",
+    "19.01 — University of Helsinki",
+    "31.01 — Western, Master of Data Analytics (оценка)",
     "Решить про GRE для UIC; при необходимости сдать до февраля",
     "Зарегистрироваться на КАЗТЕСТ / Qazaq Resmi Test (B1) для «Болашака»",
     "Выложить проекты на GitHub (CV-распознавание, AI-перевод видео) — ссылка в CV"
@@ -499,17 +987,18 @@ window.PLAN = [
   { month: "Февраль 2027", items: [
     "01.02 — University of Pisa",
     "04.02 — Glasgow, раунд 3",
-    "15.02 — UIC (финальный), NYU Tandon",
+    "15.02 — UIC (финальный), NYU Tandon, Johns Hopkins, Western MSc CS (оценка)",
     "20.02 — Türkiye Bursları (оценка)"
   ]},
   { month: "Март 2027", items: [
-    "01.03 — Indiana University, Padova (Call Two), RWTH (оценка)",
+    "01.03 — Indiana University, Padova (Call Two), RWTH, Calgary MDSA (оценка)",
     "15.03 — Boston University (финальный), George Mason",
     "Сдать КАЗТЕСТ / Qazaq Resmi Test"
   ]},
   { month: "Апрель–май 2027", items: [
     "Ответы вузов; собеседования Stipendium Hungaricum",
-    "01.05 — Syracuse",
+    "01.04 — Dalhousie (оценка); 01.05 — Syracuse, Twente (оценка); 15.05 — Sapienza (оценка)",
+    "Подать в Aberdeen и Loughborough (UK, высокие шансы) сразу после IELTS",
     "Собрать безусловные офферы для «Болашака»; уточнить в Центре «Болашак» сроки приёма"
   ]},
   { month: "Июнь 2027", items: [
@@ -519,10 +1008,11 @@ window.PLAN = [
   ]},
   { month: "Июль–август 2027", items: [
     "Загрузить диплом в Stipendium Hungaricum до 01.08",
+    "01.07 — Curtin (семестр 2); 01.08 — Aberdeen (желательный срок для визы)",
     "Подача на «Болашак» (сроки уточнить), договор залога/гарантии",
     "Виза, жильё, стипендия DSU (если Италия)"
   ]},
   { month: "Сентябрь 2027", items: [
-    "Начало учёбы. Если «Болашак» не успевает к осени — перенос старта на январь/сентябрь 2028 по согласованию с вузом"
+    "Начало учёбы. Если «Болашак» не успевает к осени — старт в январе 2028 (Dundee) или феврале 2028 (Curtin, Auckland), либо перенос по согласованию с вузом"
   ]}
 ];

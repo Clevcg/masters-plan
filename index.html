@@ -156,8 +156,9 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
 
     <div class="filters" role="group" aria-label="Фильтры">
       <div class="seg" id="regionSeg">
-        <button type="button" data-region="us" aria-pressed="true">США</button>
-        <button type="button" data-region="eu" aria-pressed="false">Европа</button>
+        <button type="button" data-region="us" aria-pressed="true">США и Канада</button>
+        <button type="button" data-region="eu" aria-pressed="false">Европа и UK</button>
+        <button type="button" data-region="oc" aria-pressed="false">Австралия и НЗ</button>
       </div>
       <label class="chip"><input type="checkbox" id="fTop"> только ★ приоритет</label>
       <label class="chip"><input type="checkbox" id="fMoi"> без IELTS (MOI)</label>
@@ -266,9 +267,19 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   const US_SHAPES = [
     [[-124.7,48.4],[-123,49],[-95.2,49],[-89.5,48],[-84.5,46.5],[-82.5,45.3],[-82.4,43],[-79,43.2],[-76,44.2],[-74.7,45],[-71.5,45],[-70,46.7],[-69.2,47.4],[-67.8,47.1],[-67,44.8],[-70.2,43.6],[-70.6,42.6],[-71,42.3],[-70,41.7],[-71.4,41.4],[-74,40.6],[-74.9,38.9],[-75.5,38.5],[-75.9,36.9],[-75.5,35.2],[-77.9,33.9],[-79.2,33.2],[-80.9,32],[-81.4,30.4],[-80,26.8],[-80.1,25.8],[-81,25.1],[-81.8,26.1],[-82.8,27.8],[-84.3,30],[-86.5,30.4],[-88.1,30.6],[-89.6,30.2],[-89.2,29],[-91,29.2],[-93.8,29.7],[-95,29.3],[-97.2,27.7],[-97.2,26],[-99.5,27.5],[-101.4,29.8],[-103.3,29],[-104.7,29.9],[-106.5,31.8],[-108.2,31.8],[-111.1,31.3],[-114.8,32.5],[-117.1,32.5],[-118.4,33.8],[-120.6,34.6],[-121.9,36.6],[-122.5,37.8],[-123.8,39.8],[-124.2,41.8],[-124.5,43],[-124,46.2]]
   ];
+  const CA_SHAPES = [
+    [[-123,49],[-95.2,49],[-89.5,48],[-84.5,46.5],[-82.5,45.3],[-82.4,43],[-83,42],[-82.4,41.7],[-79,42.8],[-79,43.2],[-76,44.2],[-74.7,45],[-71.5,45],[-70,46.7],[-69.2,47.4],[-67.8,47.1],[-67,45.2],[-64.8,45.4],[-66.3,44.3],[-65.5,43.5],[-63.5,44.5],[-61,45.2],[-60,46],[-61.5,47],[-64.8,47.8],[-65,49.2],[-60,50.2],[-58,51.3],[-55.8,52.2],[-55.8,57],[-127,57],[-127,50.5],[-125,49.8]]
+  ];
+  const OC_SHAPES = [
+    [[113.5,-22],[114,-26],[115,-30],[115.7,-32],[115,-34.3],[117.9,-35.1],[122,-33.9],[124,-33],[126,-32.3],[129,-31.6],[131,-31.5],[134,-32.5],[135.6,-34.8],[137.8,-33],[137.5,-35.5],[138.5,-35.5],[139.6,-37.2],[140.8,-38],[143.5,-38.8],[146,-39],[148,-37.8],[150,-37.5],[150.8,-34.5],[152.5,-32],[153.5,-28.5],[153,-25.5],[150.8,-22.5],[149,-20.5],[146.3,-19],[145.4,-16],[145.3,-14.8],[143.6,-14],[142.5,-10.7],[141.6,-12.8],[141.5,-15.5],[140.8,-17.5],[139,-17],[137,-15.8],[135.8,-15],[136.7,-12.2],[135,-12],[132.6,-11.5],[131,-12.2],[129.5,-14.9],[128,-15],[126.7,-13.9],[125,-14.6],[123.5,-17],[122.2,-18],[121,-19.6],[118.8,-20.3],[116.8,-20.6],[114.6,-21.8]],
+    [[144.6,-40.7],[148.3,-40.9],[148,-43.2],[146.8,-43.6],[145.2,-42.3]],
+    [[172.7,-34.4],[174.4,-35.9],[175.9,-37.1],[176.5,-37.7],[178.5,-37.7],[177.9,-39.2],[176.8,-39.6],[176.2,-40.9],[175,-41.6],[174.6,-41.2],[175,-39.9],[174,-39.6],[174.6,-38],[174.4,-36.9],[173.2,-35.3]],
+    [[172.7,-40.5],[174.3,-41.3],[173.9,-42.4],[172.8,-43.5],[171.2,-44.5],[170.6,-45.9],[169.3,-46.6],[166.5,-46],[166.9,-45.2],[168.4,-44],[170.8,-42.9],[172.1,-41.2]]
+  ];
   const VIEWS = {
-    eu: { lon0: -11, lon1: 31.5, lat0: 36, lat1: 60, k: Math.cos(48 * Math.PI / 180), shapes: EU_SHAPES },
-    us: { lon0: -126, lon1: -65, lat0: 24, lat1: 50, k: Math.cos(37 * Math.PI / 180), shapes: US_SHAPES }
+    eu: { lon0: -11, lon1: 31.5, lat0: 36, lat1: 61, k: Math.cos(48 * Math.PI / 180), shapes: EU_SHAPES },
+    us: { lon0: -126, lon1: -58, lat0: 24, lat1: 55, k: Math.cos(40 * Math.PI / 180), shapes: CA_SHAPES.concat(US_SHAPES) },
+    oc: { lon0: 112, lon1: 179, lat0: -48, lat1: -9, k: Math.cos(30 * Math.PI / 180), shapes: OC_SHAPES }
   };
   const S = 14; // px per degree
   const proj = (v, lon, lat) => [(lon - v.lon0) * v.k * S, (v.lat1 - lat) * S];
@@ -289,22 +300,22 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
     const v = VIEWS[state.region];
     const w = (v.lon1 - v.lon0) * v.k * S, h = (v.lat1 - v.lat0) * S;
     svg.setAttribute("viewBox", `0 0 ${w.toFixed(0)} ${h.toFixed(0)}`);
-    svg.setAttribute("aria-label", state.region === "us" ? "Схематичная карта США" : "Схематичная карта Европы");
+    svg.setAttribute("aria-label", { us: "Схематичная карта США и Канады", eu: "Схематичная карта Европы", oc: "Схематичная карта Австралии и Новой Зеландии" }[state.region]);
     let out = `<rect class="sea" x="0" y="0" width="${w}" height="${h}" rx="8"/>`;
     v.shapes.forEach((sh) => {
       out += `<path class="land" d="M${sh.map(([lo, la]) => proj(v, lo, la).map((n) => n.toFixed(1)).join(",")).join("L")}Z"/>`;
     });
     const inView = new Set(list.map((p) => p.cityKey));
     const allCities = [...new Set(P.filter((p) => p.region === state.region).map((p) => p.cityKey))];
-    const labelLeft = { nyc: true, bologna: true, pisa: true, budapest: true };
+    const labelPos = { nyc: "l", bologna: "l", pisa: "l", budapest: "l", fairfax: "l", glasgow: "l", aberdeen: "t", auckland: "l", londonon: "t", calgary: "b", chicago: "b", bloomington: "l", dundee: "r", stockholm: "l", helsinki: "l" };
     allCities.forEach((key) => {
       const c = C[key]; const [x, y] = proj(v, c.lon, c.lat);
       const n = P.filter((p) => p.cityKey === key && inView.has(key) && list.includes(p)).length;
       const cls = ["dot", inView.has(key) ? "" : "dim", state.city === key ? "active" : ""].join(" ");
-      const left = labelLeft[key];
+      const pos = labelPos[key] || "r";
       out += `<g class="${cls}" data-city="${key}" tabindex="0" role="button" aria-label="${esc(c.name)}: ${n} вуз(а)">
         <circle class="halo" cx="${x}" cy="${y}" r="13"/><circle class="core" cx="${x}" cy="${y}" r="6.5"/>
-        <text x="${left ? x - 10 : x + 10}" y="${y + 4}" text-anchor="${left ? "end" : "start"}">${esc(c.name)}${n > 1 ? " · " + n : ""}</text></g>`;
+        <text x="${pos === "l" ? x - 10 : pos === "r" ? x + 10 : x}" y="${pos === "t" ? y - 12 : pos === "b" ? y + 22 : y + 4}" text-anchor="${pos === "l" ? "end" : pos === "r" ? "start" : "middle"}">${esc(c.name)}${n > 1 ? " · " + n : ""}</text></g>`;
     });
     svg.innerHTML = out;
     $("cityChips").innerHTML = allCities.map((key) =>
