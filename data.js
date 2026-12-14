@@ -32,6 +32,19 @@ window.PROGRAMS = [
     why: "Сильная AI-программа в Бостоне, приём по мере поступления заявок до лета — совпадает с медленным циклом «Болашака». Есть в списке «Болашака».",
     chance: "high",
     chanceWhy: "Профиль проходит по всем формальным требованиям, GRE не нужен, английский может засчитаться по диплому. Проекты по CV и машинному переводу — прямое попадание в AI-трек.",
+    other: [
+      { name: "MS Cybersecurity", field: "sec", chance: "mid",
+        req: ["32 кредита", "Подача онлайн через Khoury"],
+        deadlines: [{ date: "2027-06-15", label: "Fall 2027, иностранцы вне США", estimate: false }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "MS Cybersecurity", u: "https://www.khoury.northeastern.edu/programs/cybersecurity-ms/" }] },
+      { name: "MS Data Science", field: "ds", chance: "mid",
+        req: ["Подача онлайн через Khoury"],
+        deadlines: [{ date: "2027-06-15", label: "Fall 2027 (по поиску, как у Cybersecurity)", estimate: true }],
+        money: "Платно; покрытие — через «Болашак».",
+        unverified: "Срок на странице программы.",
+        src: [{ t: "MS Data Science", u: "https://www.khoury.northeastern.edu/programs/data-science-ms/" }] }
+    ],
     sources: [
       { t: "MS Artificial Intelligence", u: "https://www.khoury.northeastern.edu/programs/artificial-intelligence-ms/" },
       { t: "MS Computer Science", u: "https://www.khoury.northeastern.edu/programs/computer-science-ms/" },
@@ -62,6 +75,13 @@ window.PROGRAMS = [
     why: "Известный бренд, AI-магистратура без GRE и без жёсткого порога по баллу. Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Целостная оценка даёт шанс за счёт проектов и роста оценок, но конкурс высокий; рекомендуемый IELTS 7.0.",
+    other: [
+      { name: "MS Data Science", field: "ds", chance: "mid",
+        req: ["Рекомендуемые курсы: 2 курса программирования, дискретная математика, линейная алгебра, вероятность и статистика, матанализ, алгоритмы — всё это есть в транскрипте CS", "2 рекомендации", "Старт только осенью"],
+        deadlines: [{ date: "2027-02-01", label: "Приоритетный срок", estimate: false }, { date: "2027-04-01", label: "Финальный срок", estimate: false }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "MSDS — требования", u: "https://www.bu.edu/cds-faculty/programs-admissions/ms-data-science/msds-admissions-requirements/" }] }
+    ],
     sources: [
       { t: "MS in AI", u: "https://www.bu.edu/academics/grs/programs/computer-science/ms-in-artificial-intelligence/" },
       { t: "MS CS", u: "https://www.bu.edu/academics/grs/programs/computer-science/ms/" },
@@ -93,6 +113,18 @@ window.PROGRAMS = [
     why: "Крупная школа информатики с отдельной Data Science-магистратурой; требования понятные. Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Формальный порог выполняется, GRE не нужен. Обязателен сильный IELTS.",
+    other: [
+      { name: "MS Secure Computing", field: "sec", chance: "mid",
+        req: ["Минимум 3.0 GPA", "3 рекомендации, сбор 70 $"],
+        deadlines: [{ date: "2027-01-01", label: "Приоритетный срок Fall 2027", estimate: false }, { date: "2027-03-01", label: "Срок для иностранцев", estimate: false }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "Luddy — подача", u: "https://luddy.iu.edu/admissions/graduate/index.html" }] },
+      { name: "MS Information Science", field: "is", chance: "mid",
+        req: ["Минимум 3.0 GPA", "3 рекомендации, сбор 70 $"],
+        deadlines: [{ date: "2027-01-01", label: "Приоритетный срок Fall 2027", estimate: false }, { date: "2027-03-01", label: "Срок для иностранцев", estimate: false }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "Luddy — подача", u: "https://luddy.iu.edu/admissions/graduate/index.html" }] }
+    ],
     sources: [
       { t: "MS Computer Science", u: "https://luddy.iu.edu/academics/masters/computer-science.html" },
       { t: "MS Data Science", u: "https://luddy.iu.edu/academics/masters/data-science-residential.html" },
@@ -118,6 +150,14 @@ window.PROGRAMS = [
     why: "Сильный CS-факультет в Чикаго с прозрачными требованиями. Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Порог по баллу выполняется, но нужен GRE — это дополнительный экзамен до февраля.",
+    other: [
+      { name: "MS Business Analytics (STEM)", field: "is", chance: "mid",
+        req: ["32 кредита", "GMAT/GRE не обязательны", "Старт осенью и весной"],
+        deadlines: [],
+        money: "Платно; покрытие — через «Болашак».",
+        unverified: "Срок для иностранцев на осень 2027.",
+        src: [{ t: "MS Business Analytics", u: "https://business.uic.edu/graduate/degrees/master-science-business-analytics/" }] }
+    ],
     sources: [
       { t: "Приём в MS", u: "https://cs.uic.edu/graduate/admissions/ms/" },
       { t: "Программа", u: "https://cs.uic.edu/graduate/ms-program/" }
@@ -143,6 +183,13 @@ window.PROGRAMS = [
     why: "Большой инженерный вуз, принимает справку MOI. Последние семестры сильные — это важно, т.к. считают последние 60 часов. Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Подходит по Data Science; на CS шанс зависит от пересчёта последних 60 часов. Приоритетный срок ближайший — подавать сразу.",
+    other: [
+      { name: "MS Software Engineering", field: "se", chance: "mid",
+        req: ["Calculus 1 и 2 (рекомендованы Calculus 3 и дискретная математика)", "Английский: IELTS/TOEFL/PTE/Duolingo не старше 2 лет"],
+        deadlines: [{ date: "2027-01-15", label: "Осенний семестр (год на странице не указан)", estimate: true }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "SCAI — подача и сроки", u: "https://scai.engineering.asu.edu/graduate-admissions/" }] }
+    ],
     sources: [
       { t: "MS Data Science (Computing and Decision Analytics)", u: "https://degrees.asu.edu/masters-phd/major/ASU00/ESDSECDAMS/data-science-analytics-and-engineering-computing-and-decision-analytics-ms" },
       { t: "MS Computer Science", u: "https://degrees.asu.edu/masters-phd/major/ASU00/ESCOMSCMS/computer-science-ms" },
@@ -166,6 +213,18 @@ window.PROGRAMS = [
     why: "Нет жёстких порогов, поздний дедлайн — хороший запасной вариант в США. Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Нет формального порога, но средний балл принятых выше; поможет сильное мотивационное письмо и IELTS.",
+    other: [
+      { name: "MS Applied Data Science", field: "ds", chance: "mid",
+        req: ["Чек-лист программы на странице iSchool"],
+        deadlines: [{ date: "2027-01-01", label: "Приоритет 1", estimate: true }, { date: "2027-02-01", label: "Приоритет 2", estimate: true }, { date: "2027-06-01", label: "Финальный срок, по наличию мест", estimate: true }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "iSchool — сроки", u: "https://ischool.syracuse.edu/admissions-aid/how-to-apply/apply-to-graduate-programs/" }] },
+      { name: "MS Information Systems", field: "is", chance: "mid",
+        req: ["Чек-лист программы на странице iSchool"],
+        deadlines: [{ date: "2027-01-01", label: "Приоритет 1", estimate: true }, { date: "2027-06-01", label: "Финальный срок, по наличию мест", estimate: true }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "iSchool — сроки", u: "https://ischool.syracuse.edu/admissions-aid/how-to-apply/apply-to-graduate-programs/" }] }
+    ],
     sources: [
       { t: "Программа", u: "https://ecs.syracuse.edu/academics/electrical-engineering-and-computer-science/programs/computer-science-master-program" },
       { t: "Приём и дедлайны", u: "https://ecs.syracuse.edu/admissions/graduate" },
@@ -216,6 +275,13 @@ window.PROGRAMS = [
     why: "Нью-Йорк и сильный бренд NYU — амбициозный вариант. Есть в списке «Болашака».",
     chance: "low",
     chanceWhy: "Порог по баллу без запаса, высокий конкурс и обязательный IELTS 7.0.",
+    other: [
+      { name: "MS Cybersecurity (Tandon)", field: "sec", chance: "mid",
+        req: ["Транскрипт, резюме, мотивационное письмо, тест по английскому", "30 кредитов"],
+        deadlines: [{ date: "2026-12-01", label: "Приоритетный срок (прошёл)", estimate: true }, { date: "2027-02-15", label: "Общий срок для MS", estimate: true }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "MS Cybersecurity", u: "https://engineering.nyu.edu/academics/programs/cybersecurity-ms" }, { t: "Сроки Tandon", u: "https://engineering.nyu.edu/admissions/graduate/apply/application-deadlines" }] }
+    ],
     sources: [
       { t: "Программа", u: "https://engineering.nyu.edu/academics/programs/computer-science-ms" },
       { t: "Требования", u: "https://engineering.nyu.edu/admissions/graduate/apply/requirements" },
@@ -229,9 +295,8 @@ window.PROGRAMS = [
     id: "elte", region: "eu", city: "Будапешт", cityKey: "budapest", country: "Венгрия",
     uni: "Eötvös Loránd University (ELTE), Faculty of Informatics", top: true,
     programs: [
-      { name: "MSc Artificial Intelligence", best: true },
-      { name: "MSc Data Science" },
-      { name: "MSc Computer Science" }
+      { name: "MSc Computer Science — специализация Artificial Intelligence (по Stipendium Hungaricum)", best: true },
+      { name: "MSc Artificial Intelligence (отдельная программа — только платно)" }
     ],
     funding: "full", bolashak: false, moi: "likely",
     requirements: [
@@ -247,9 +312,28 @@ window.PROGRAMS = [
     why: "Лучший вариант полной стипендии в ЕС для AI. Подача — уже сейчас.",
     chance: "mid",
     chanceWhy: "Stipendium Hungaricum для Казахстана реален, но ELTE популярен; результат решает вступительный тест и собеседование.",
+    other: [
+      { name: "MSc Computer Science — специализация Cybersecurity", field: "sec", chance: "mid",
+        req: ["Та же магистратура CS, что и по Stipendium Hungaricum — специализацию выбирают внутри", "Онлайн-тест + собеседование на английском"],
+        deadlines: [{ date: "2027-01-15", label: "Stipendium Hungaricum", estimate: false }, { date: "2027-04-30", label: "Платная подача, сентябрь (год не указан)", estimate: true }],
+        money: "По Stipendium Hungaricum — бесплатно; платно 3 200 € за семестр.",
+        src: [{ t: "Cybersecurity — подача", u: "https://www.inf.elte.hu/en/Computer-Science-MSc-CS-Apply" }] },
+      { name: "MSc Computer Science — Software and Service Architectures", field: "se", chance: "mid",
+        req: ["Специализация по архитектуре ПО внутри магистратуры CS", "Онлайн-тест + собеседование на английском"],
+        deadlines: [{ date: "2027-01-15", label: "Stipendium Hungaricum", estimate: false }, { date: "2027-04-30", label: "Платная подача, сентябрь (год не указан)", estimate: true }],
+        money: "По Stipendium Hungaricum — бесплатно; платно 3 200 € за семестр.",
+        src: [{ t: "SSA — подача", u: "https://www.inf.elte.hu/en/Computer-Science-MSc-SSA-Apply" }] },
+      { name: "MSc Data Science (отдельная программа)", field: "ds", chance: "mid",
+        req: ["В списке Stipendium Hungaricum для факультета информатики её нет — только платно", "Сбор за заявку 150 €"],
+        deadlines: [{ date: "2027-04-30", label: "Платная подача, сентябрь (год не указан)", estimate: true }],
+        money: "Платно 3 200 € за семестр — или через «Болашак», если ELTE есть в его списке (не подтверждено).",
+        unverified: "Есть ли ELTE в списке «Болашака».",
+        src: [{ t: "MSc Data Science", u: "https://www.inf.elte.hu/en/data-science-msc-elte" }] }
+    ],
     sources: [
-      { t: "MSc AI — подача", u: "https://www.inf.elte.hu/en/artificial-intelligence-msc-apply" },
-      { t: "MSc Data Science", u: "https://www.inf.elte.hu/en/data-science-msc-elte" },
+      { t: "CS MSc, специализация AI — подача", u: "https://www.inf.elte.hu/en/Computer-Science-AI-Apply" },
+      { t: "Программы ELTE по Stipendium Hungaricum", u: "https://www.elte.hu/en/programs" },
+      { t: "Отдельная MSc AI (платно)", u: "https://www.inf.elte.hu/en/artificial-intelligence-msc-apply" },
       { t: "Stipendium Hungaricum — Call 2027/28 (PDF)", u: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf" }
     ],
     unverified: "Принимают ли справку MOI вместо сертификата."
@@ -272,6 +356,14 @@ window.PROGRAMS = [
     why: "Единственный венгерский вуз с AI-магистратурой, который есть и в программе Stipendium Hungaricum, и в списке «Болашака».",
     chance: "high",
     chanceWhy: "Менее конкурентный, чем Будапешт; два независимых способа финансирования.",
+    other: [
+      { name: "MSc Business Informatics", field: "is", chance: "high",
+        req: ["Бакалавр в области IT", "Английский upper-B2 или IELTS 6.0"],
+        deadlines: [{ date: "2027-01-15", label: "Stipendium Hungaricum (если программа есть в списке для Казахстана)", estimate: false }],
+        money: "Платно 7 500 USD в год; старт в сентябре или феврале.",
+        unverified: "Доступна ли программа по Stipendium Hungaricum для Казахстана.",
+        src: [{ t: "Business Informatics MSc", u: "https://edu.unideb.hu/page.php?id=385" }] }
+    ],
     sources: [
       { t: "MSc Artificial Intelligence", u: "https://edu.unideb.hu/p/artificial-intelligence-msc" },
       { t: "Стоимость 2027/28", u: "https://edu.unideb.hu/p/tuition-fee-application-entrance-fee" },
@@ -296,6 +388,26 @@ window.PROGRAMS = [
     why: "Сильная AI-программа инженерного факультета; бесплатно при стипендии по доходу или через «Болашак».",
     chance: "mid",
     chanceWhy: "Подача открытая, но обязателен сертификат B2 к сроку.",
+    other: [
+      { name: "MSc Cybersecurity", field: "sec", chance: "mid",
+        req: ["Английский B2", "Требования к предметам — в call программы"],
+        deadlines: [{ date: "2027-02-01", label: "Подача 2027/28", estimate: false }],
+        money: "Как у остальных программ Пизы: до 2 900 € в год, стипендия DSU по доходу.",
+        unverified: "Требования к предметам.",
+        src: [{ t: "Сроки 2027/28", u: "https://www.unipi.it/en/masters-degree-held-in-english/" }] },
+      { name: "MSc Data Science and Business Informatics", field: "ds", chance: "mid",
+        req: ["Английский B2", "Требования к предметам — в call программы"],
+        deadlines: [{ date: "2027-02-01", label: "Подача 2027/28 (non-EU)", estimate: false }],
+        money: "До 2 900 € в год, стипендия DSU по доходу.",
+        unverified: "Требования к предметам.",
+        src: [{ t: "Сроки 2027/28", u: "https://www.unipi.it/en/masters-degree-held-in-english/" }] },
+      { name: "MSc Digital Intelligence and Change Management", field: "is", chance: "mid",
+        req: ["Английский B2", "Управление цифровой трансформацией — подходит IT-бакалавру"],
+        deadlines: [{ date: "2027-04-30", label: "Подача 2027/28", estimate: false }],
+        money: "До 2 900 € в год, стипендия DSU по доходу.",
+        unverified: "Требования к предметам.",
+        src: [{ t: "Сроки 2027/28", u: "https://www.unipi.it/en/masters-degree-held-in-english/" }] }
+    ],
     sources: [
       { t: "Магистратуры на английском и сроки 2027/28", u: "https://www.unipi.it/en/masters-degree-held-in-english/" },
       { t: "Программа AI and Data Engineering", u: "https://computer.ing.unipi.it/en/masters-degree-in-artificial-intelligence-and-data-engineering/" },
@@ -321,6 +433,19 @@ window.PROGRAMS = [
     why: "Один из сильнейших итальянских вузов, есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Отбор по документам; на стипендию Excellence шанс ниже, т.к. первый этап прошёл.",
+    other: [
+      { name: "MSc Cybersecurity", field: "sec", chance: "mid",
+        req: ["Базовые знания CS/инженерии", "Английский B2", "Сбор 60 €"],
+        deadlines: [{ date: "2027-03-01", label: "Подача, старт 1 октября 2027", estimate: false }],
+        money: "2 950 € в год; региональная стипендия по доходу.",
+        src: [{ t: "Cybersecurity — apply.unipd", u: "https://apply.unipd.it/courses/course/93-cybersecurity" }] },
+      { name: "MSc ICT for Internet and Multimedia", field: "other", chance: "mid",
+        req: ["Инженерный или смежный бакалавр", "Английский B2", "Сбор 60 €"],
+        deadlines: [{ date: "2027-03-01", label: "Подача, старт 1 октября 2027", estimate: false }],
+        money: "2 950 € в год; региональная стипендия по доходу.",
+        unverified: "Засчитают ли бакалавра CS как «смежный».",
+        src: [{ t: "ICT for Internet and Multimedia", u: "https://apply.unipd.it/courses/course/21-ict-internet-and-multimedia" }] }
+    ],
     sources: [
       { t: "MSc Data Science", u: "https://www.unipd.it/en/corsi-di-laurea/data-science" },
       { t: "MSc Computer Science", u: "https://www.unipd.it/en/corsi-di-laurea/computer-science" },
@@ -335,17 +460,23 @@ window.PROGRAMS = [
     uni: "University of Bologna", top: false,
     programs: [{ name: "Laurea Magistrale in Artificial Intelligence", best: true }],
     funding: "income", bolashak: true, moi: "unknown",
-    requirements: ["Не подтверждено: страница программы на 2027/28 не открылась"],
-    deadlines: [],
+    requirements: [
+      "Бакалавр по CS или смежной области (180 ECTS); при подаче — транскрипт минимум на 150 ECTS",
+      "Английский B2 (IELTS 5.5–6.5 в списке принимаемых)",
+      "Для non-EU — сертификат по итальянскому или обязательный курс (уточнить в call)",
+      "Подача несколькими потоками; даты — в call на 2027/28"
+    ],
+    deadlines: [{ date: "2027-07-01", label: "Закрытие 5-го потока (по поиску)", estimate: true }],
     money: "Плата зависит от программы (не подтверждено). Для граждан стран вне ОЭСР с доходом только за рубежом — сниженная фиксированная плата. Региональная стипендия ER.GO.",
     why: "Старейший университет Европы с англоязычной AI-магистратурой; есть в списке «Болашака».",
     chance: "mid",
-    chanceWhy: "Оценка предварительная — требования не удалось проверить.",
+    chanceWhy: "Требования по диплому выполнимы для CS; ограничения — сертификат B2 и итальянский для non-EU.",
     sources: [
+      { t: "AI — как поступить", u: "https://corsi.unibo.it/2cycle/artificial-intelligence/how-to-enrol" },
       { t: "Магистратуры Болоньи", u: "https://www.unibo.it/en/study/second-cycle-degree" },
       { t: "Стипендии", u: "https://www.unibo.it/en/study/study-grants-and-subsidies/scholarships-and-funding-opportunities" }
     ],
-    unverified: "Всё по программе: сроки, требования, MOI."
+    unverified: "Точные даты потоков 2027/28, плата, приём MOI."
   },
   {
     id: "glasgow", region: "eu", city: "Глазго", cityKey: "glasgow", country: "Великобритания",
@@ -364,6 +495,14 @@ window.PROGRAMS = [
     why: "Магистратура за 1 год в вузе из списка «Болашака», подача раундами до лета.",
     chance: "low",
     chanceWhy: "Эквивалент 2:1 для Казахстана не подтверждён; британские вузы часто требуют более высокий балл.",
+    other: [
+      { name: "MSc Data Science & Artificial Intelligence", field: "ds", chance: "mid",
+        req: ["2.1 Hons или эквивалент, диплом с основой Computing", "IELTS 6.5 (writing 6.5 и остальные ≥6.0, или writing 6.0 и остальные ≥6.5)"],
+        deadlines: [{ date: "2027-07-08", label: "Окончание международного раунда (по поиску)", estimate: true }],
+        money: "34 815 £ за 2027-28 + депозит 2 000 £; покрытие — через «Болашак».",
+        unverified: "Точный срок для иностранцев.",
+        src: [{ t: "MSc Data Science & AI", u: "https://www.gla.ac.uk/postgraduate/taught/data-science-artificial-intelligence/" }] }
+    ],
     sources: [{ t: "Программа, сроки и стоимость", u: "https://www.gla.ac.uk/postgraduate/taught/computingscience/" }],
     unverified: "Эквивалент 2:1 для дипломов Казахстана."
   },
@@ -467,6 +606,13 @@ window.PROGRAMS = [
     why: "Большой город, сильная индустрия. Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Порог по GPA и правила GRE не опубликованы.",
+    other: [
+      { name: "MS Engineering Data Science and AI", field: "ds", chance: "high",
+        req: ["4-летний бакалавр по инженерии, CS, data science или статистике", "30 кредитов, STEM"],
+        deadlines: [{ date: "2027-03-15", label: "Осень, приоритетный срок", estimate: true }, { date: "2027-05-15", label: "Осень, обычный срок", estimate: true }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "MS Engineering Data Science and AI", u: "https://researchcomputing.egr.uh.edu/academic-programs/master-science-engineering-data-science" }] }
+    ],
     sources: [
       { t: "MS Computer Science", u: "https://www.uh.edu/nsm/computer-science/graduate/masters/" },
       { t: "Сроки", u: "https://www.uh.edu/graduate-school/admissions/contacts-and-deadlines/" },
@@ -489,6 +635,18 @@ window.PROGRAMS = [
     why: "Есть в списке «Болашака»; английский может засчитаться по диплому.",
     chance: "low",
     chanceWhy: "Нужен GRE, который ещё не сдан, а до срока месяц.",
+    other: [
+      { name: "MS Data Analytics", field: "ds", chance: "mid",
+        req: ["GRE не нужен", "Резюме, 2 рекомендации"],
+        deadlines: [{ date: "2027-01-15", label: "Fall 2027, иностранцы", estimate: false }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "Сроки UCF 2027", u: "https://graduate.ucf.edu/2027-application-deadlines-and-requirements-masters/" }] },
+      { name: "MS Cyber Security and Privacy", field: "sec", chance: "mid",
+        req: ["GRE не нужен", "Резюме, 1 рекомендация"],
+        deadlines: [{ date: "2027-01-15", label: "Fall 2027, иностранцы", estimate: false }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "Сроки UCF 2027", u: "https://graduate.ucf.edu/2027-application-deadlines-and-requirements-masters/" }] }
+    ],
     sources: [
       { t: "MS Computer Science", u: "https://www.ucf.edu/degree/computer-science-ms/" },
       { t: "Сроки и требования 2027", u: "https://graduate.ucf.edu/2027-application-deadlines-and-requirements-masters/" }
@@ -511,6 +669,13 @@ window.PROGRAMS = [
     why: "Топ-вуз из списка «Болашака», AI-трек; высокий конкурс — вариант «мечта».",
     chance: "low",
     chanceWhy: "Очень сильный конкурс; нужен IELTS 7.0.",
+    other: [
+      { name: "MSE Data Science", field: "ds", chance: "low",
+        req: ["GRE не нужен, сбор за заявку не берут", "Очень высокий конкурс"],
+        deadlines: [{ date: "2027-01-15", label: "Fall 2027", estimate: false }],
+        money: "68 670 $ в год; покрытие — через «Болашак».",
+        src: [{ t: "Data Science MSE", u: "https://engineering.jhu.edu/ams/academics/graduate-studies/masters-data-science/" }] }
+    ],
     sources: [
       { t: "MSE Computer Science", u: "https://www.cs.jhu.edu/academic-programs/graduate-studies/mse-programs/" },
       { t: "Требования", u: "https://www.cs.jhu.edu/academic-programs/graduate-studies/masters-computer-science/admissions/" },
@@ -535,6 +700,13 @@ window.PROGRAMS = [
     why: "Короткая практическая программа по Data Science, порог считают по последним двум годам. Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Подходите, если средний балл за последние два года от 3.0 и профильные курсы не ниже B.",
+    other: [
+      { name: "Master of Information Security and Privacy (MISP)", field: "sec", chance: "mid",
+        req: ["4-летний бакалавр", "Минимум 3.00 за последние 60 кредитов"],
+        deadlines: [{ date: "2027-03-01", label: "Fall 2027, иностранцы", estimate: false }],
+        money: "Платно, оплата за курс; покрытие — через «Болашак».",
+        src: [{ t: "Professional programs — сроки", u: "https://science.ucalgary.ca/future-students/professional-programs/application-information" }] }
+    ],
     sources: [{ t: "MDSA", u: "https://grad.ucalgary.ca/future-students/graduate/discover-opportunities/explore-programs/data-science-and-analytics-mdsa-course" }],
     unverified: "Английский, стоимость, сбор за заявку."
   },
@@ -673,6 +845,13 @@ window.PROGRAMS = [
     why: "Сильная техническая школа, поздний срок. Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Порог по оценкам мягкий (70%); риск — набрать нужные кредиты по исследовательским проектам.",
+    other: [
+      { name: "MSc Computer Science — специализация Cyber Security", field: "sec", chance: "mid",
+        req: ["IELTS 6.5 (каждая часть ≥6.0)", "Специализация внутри той же магистратуры CS"],
+        deadlines: [{ date: "2027-05-01", label: "Non-EU, старт сентябрь 2027", estimate: false }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "MSc Computer Science", u: "https://www.utwente.nl/en/education/master/programmes/computer-science/" }] }
+    ],
     sources: [
       { t: "MSc Computer Science", u: "https://www.utwente.nl/en/education/master/programmes/computer-science/" },
       { t: "Требования для иностранцев", u: "https://www.utwente.nl/en/education/master/programmes/computer-science/admission/admission-international/" },
@@ -684,19 +863,20 @@ window.PROGRAMS = [
   {
     id: "helsinki", region: "eu", city: "Хельсинки", cityKey: "helsinki", country: "Финляндия",
     uni: "University of Helsinki", top: false,
-    programs: [{ name: "Магистратура Computer Science / Data Science (страницы программ не проверены)", best: true }],
+    programs: [{ name: "Master's Programme in Data Science (2 года, 120 ECTS)", best: true }],
     funding: "paid", bolashak: true, moi: "unknown",
-    requirements: ["Требования программ не проверены"],
-    deadlines: [{ date: "2027-01-19", label: "Приём заявок 05–19.01.2027 (международные программы)", estimate: false }],
-    money: "€13,000 / €15,000 / €18,000 в год в зависимости от программы. Стипендии вуза — скидка 50% или 100% на обучение (чаще 50%). Оплата — через «Болашак».",
+    requirements: ["Бакалавр с курсами, относящимися к программе", "Подтверждение английского; критерии — на Studyinfo.fi (не проверено)"],
+    deadlines: [{ date: "2027-01-19", label: "Приём заявок 05–19.01.2027, приём на осень 2027", estimate: false }],
+    money: "15 000 € в год для non-EU. Стипендии вуза — скидка 50% или 100% на обучение (чаще 50%). Оплата — через «Болашак».",
     why: "Сильный европейский вуз с собственными стипендиями. Есть в списке «Болашака».",
     chance: "mid",
-    chanceWhy: "Требования программ не проверены; риск — IELTS нужен уже к 19.01.",
+    chanceWhy: "Data Science хорошо ложится на CS-диплом; риск — английский нужен уже к 19.01.",
     sources: [
+      { t: "Data Science — программа и сроки", u: "https://www.helsinki.fi/en/degree-programmes/data-science-masters-programme" },
       { t: "Подача на магистратуру", u: "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes" },
       { t: "Стоимость и стипендии", u: "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme" }
     ],
-    unverified: "Требования программ, английский, сбор за заявку."
+    unverified: "Минимальный балл английского и академические критерии (Studyinfo.fi)."
   },
   {
     id: "kth", region: "eu", city: "Стокгольм", cityKey: "stockholm", country: "Швеция",
@@ -865,6 +1045,13 @@ window.PROGRAMS = [
     why: "Поздний срок (февраль) и формальный порог 3.0. Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Порог 3.0 указан прямо; GRE не обязателен.",
+    other: [
+      { name: "MS Information Science (есть трек Cybersecurity & Privacy)", field: "is", chance: "mid",
+        req: ["Минимум B (3.0)", "Нужны курсы: ООП, вероятность и статистика, линейная алгебра — есть в транскрипте", "GRE не обязателен"],
+        deadlines: [{ date: "2027-02-15", label: "Осень, иностранцы (год не указан)", estimate: true }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "MS Information Science", u: "https://www.sci.pitt.edu/academics/masters-degrees/information-science-ms" }] }
+    ],
     sources: [{ t: "MS in Computer Science", u: "https://www.sci.pitt.edu/academics/masters-degrees/computer-science-ms" }],
     unverified: "Требования к английскому (на странице нет), стоимость."
   },
@@ -884,6 +1071,13 @@ window.PROGRAMS = [
     why: "Нет формального порога по GPA. Есть в списке «Болашака».",
     chance: "low",
     chanceWhy: "Иностранцам советуют GRE; высокие требования к базовым курсам.",
+    other: [
+      { name: "MS Data Science (Statistics)", field: "ds", chance: "high",
+        req: ["3 рекомендации", "GRE/GMAT не обязательны", "Английский: TOEFL/IELTS/Duolingo или справка об обучении на английском (MOI)"],
+        deadlines: [{ date: "2027-09-01", label: "Fall 2027 (поздний срок)", estimate: false }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "Data Science MS — сроки", u: "https://grad.admissions.rutgers.edu/GraduateProgram/Detail.aspx?id=a501U0000004gN3QAI" }] }
+    ],
     sources: [{ t: "Требования MS", u: "https://www.cs.rutgers.edu/academics/graduate/m-s-program/admission-requirements" }],
     unverified: "Требования к английскому, стоимость."
   },
@@ -1030,6 +1224,13 @@ window.PROGRAMS = [
     why: "Технический университет с поздним сроком подачи. Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Решает комиссия; минимальный балл на проверенных страницах не указан.",
+    other: [
+      { name: "MSc Data Science and Artificial Intelligence", field: "ds", chance: "mid",
+        req: ["Ожидается 4-летний бакалавр", "Нужны матанализ, линейная алгебра, вероятность и статистика, программирование"],
+        deadlines: [{ date: "2027-05-01", label: "Подача, старт сентябрь", estimate: false }],
+        money: "Платно; покрытие — через «Болашак».",
+        src: [{ t: "MSc DS&AI", u: "https://www.tue.nl/en/education/graduate-school/master-data-science-and-artificial-intelligence" }] }
+    ],
     sources: [
       { t: "MSc CSE", u: "https://www.tue.nl/en/education/graduate-school/master-computer-science-and-engineering" },
       { t: "Требования", u: "https://educationguide.tue.nl/programs/graduate-school/masters-programs/computer-science-and-engineering/admission/" }
@@ -1091,6 +1292,14 @@ window.PROGRAMS = [
     why: "Топ-вуз Австралии, старт в феврале 2028 удобен под «Болашак». Есть в списке «Болашака».",
     chance: "mid",
     chanceWhy: "Порог 5.0/7 — пересчёт делает вуз.",
+    other: [
+      { name: "Master of Data Science", field: "ds", chance: "mid",
+        req: ["GPA 5.0 из 7 (UQ пересчитывает по своей шкале)", "Для 1,5 года: 3 курса математики, 2 — статистики, 4 — CS", "IELTS 6.5 (каждая часть ≥6)"],
+        deadlines: [{ date: "2027-07-26", label: "Старт 2-го семестра (срок подачи не указан)", estimate: false }],
+        money: "A$60 952 (сумма со страницы программы); покрытие — через «Болашак».",
+        unverified: "Срок подачи.",
+        src: [{ t: "Master of Data Science", u: "https://study.uq.edu.au/study-options/programs/master-data-science-5660" }] }
+    ],
     sources: [
       { t: "Master of CS", u: "https://study.uq.edu.au/study-options/programs/master-computer-science-5522" },
       { t: "Требования (my.UQ)", u: "https://programs-courses.uq.edu.au/program.html?acad_prog=5522" }
@@ -1112,6 +1321,13 @@ window.PROGRAMS = [
     why: "№1 вуз Австралии. Есть в списке «Болашака».",
     chance: "low",
     chanceWhy: "Высокий порог WAM 75%.",
+    other: [
+      { name: "Master of Data Science", field: "ds", chance: "mid",
+        req: ["Бакалавр в любой области со средним 65% (WAM) или эквивалентом", "Курсы: программирование, Calculus 2, линейная алгебра — есть в транскрипте", "IELTS 6.5 (каждая часть ≥6.0)"],
+        deadlines: [{ date: "2027-02-12", label: "Поздняя подача на мартовский поток 2027", estimate: false }],
+        money: "AUD 57 984 (индикативно за первый год, 2026); покрытие — через «Болашак».",
+        src: [{ t: "Master of Data Science — требования", u: "https://study.unimelb.edu.au/find/courses/graduate/master-of-data-science/entry-requirements/" }] }
+    ],
     sources: [
       { t: "Требования", u: "https://study.unimelb.edu.au/find/courses/graduate/master-of-computer-science/entry-requirements/" },
       { t: "Стоимость", u: "https://study.unimelb.edu.au/find/courses/graduate/master-of-computer-science/fees/" }

@@ -96,6 +96,15 @@ select.chip { appearance: auto; font: inherit; font-size: 14px; color: var(--ink
 .progs li.best::marker { content: "★ "; color: var(--star); }
 .dl { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .est { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--mid-soft); color: var(--mid); margin-left: 4px; white-space: nowrap; }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 0 0 14px; }
+.grp { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.grp span { color: var(--muted); }
+.tag.grpA { background: var(--high-soft, #e3f5e8); color: var(--high, #1d7a3a); }
+details.other { border-top: 1px solid var(--line); padding-top: 8px; }
+details.other summary { cursor: pointer; font-weight: 600; }
+.oprog { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.oprog .ohead { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.oprog ul { margin: 0; padding-left: 18px; }
 .unv { font-size: 13px; color: var(--muted); border-left: 3px solid var(--mid); padding-left: 8px; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; }
 .empty { color: var(--muted); padding: 20px 0; }
@@ -153,7 +162,11 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
 <main class="wrap">
   <section id="map">
     <h2>Карта программ</h2>
-    <p class="lead">Нажмите на город, чтобы увидеть вузы. ★ в карточке — лучшая программа для меня в этом вузе.</p>
+    <p class="lead">Нажмите на город, чтобы увидеть вузы. ★ в карточке — лучшая программа для меня в этом вузе. Ниже в карточке — другие специальности того же вуза, куда можно подать с дипломом CS.</p>
+    <div class="groups">
+      <div class="grp"><b>Группа А — подаю сам, полное покрытие</b><span>Учёбу оплачивает стипендия, которую даёт сам вуз или страна (Stipendium Hungaricum, региональные стипендии Италии по доходу). «Болашак» не нужен.</span></div>
+      <div class="grp"><b>Группа Б — сильные вузы через «Болашак»</b><span>Сначала получаю безусловное зачисление (оффер), потом с ним подаю на «Болашак», который оплачивает учёбу и проживание.</span></div>
+    </div>
 
     <div class="filters" role="group" aria-label="Фильтры">
       <div class="seg" id="regionSeg">
@@ -164,11 +177,20 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
       <label class="chip"><input type="checkbox" id="fTop"> только ★ приоритет</label>
       <label class="chip"><input type="checkbox" id="fMoi"> без IELTS (MOI)</label>
       <label class="chip"><input type="checkbox" id="fBol"> в списке «Болашака»</label>
-      <select class="chip" id="fFund" aria-label="Финансирование">
-        <option value="">любое финансирование</option>
-        <option value="full">полная стипендия</option>
-        <option value="income">по доходу / льготно</option>
-        <option value="paid">платно (через «Болашак»)</option>
+      <select class="chip" id="fGroup" aria-label="Группа">
+        <option value="">обе группы</option>
+        <option value="A">А — сам, полное покрытие</option>
+        <option value="B">Б — через «Болашак»</option>
+      </select>
+      <select class="chip" id="fField" aria-label="Направление">
+        <option value="">все направления</option>
+        <option value="cs">Computer Science</option>
+        <option value="ai">AI / Machine Learning</option>
+        <option value="ds">Data Science / аналитика данных</option>
+        <option value="se">Software Engineering</option>
+        <option value="sec">Кибербезопасность</option>
+        <option value="is">Информационные системы / управление IT / бизнес-аналитика</option>
+        <option value="other">Другое (NLP, распределённые системы и т. п.)</option>
       </select>
       <span class="count" id="count"></span>
     </div>
@@ -191,7 +213,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
     <h2>Шансы</h2>
     <p class="lead">Моя оценка по официальным требованиям и профилю: AI-проекты, практика, рост успеваемости в последних семестрах.</p>
     <div class="tablewrap"><table>
-      <thead><tr><th>Программа</th><th>Страна</th><th>Шансы</th><th>Почему</th></tr></thead>
+      <thead><tr><th>Программа</th><th>Группа</th><th>Страна</th><th>Шансы</th><th>Почему</th></tr></thead>
       <tbody id="chanceBody"></tbody>
     </table></div>
   </section>
@@ -223,6 +245,15 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   const CH = { high: "высокие", mid: "средние", low: "низкие" };
   const FUND = { full: "полная стипендия", income: "по доходу / льготно", paid: "платно → «Болашак»" };
   const MOI = { yes: "MOI вместо IELTS", likely: "сертификат не указан" };
+  const FIELD = { cs: "Computer Science", ai: "AI / ML", ds: "Data Science", se: "Software Engineering", sec: "Кибербезопасность", is: "Инф. системы / управление IT", other: "Другое" };
+  const group = (p) => (p.funding === "paid" ? "B" : "A");
+  // направление основной программы — по названию; у других специальностей поле field задано явно
+  const fieldOf = (name) => /Data|Analytics|аналитик/i.test(name) ? "ds"
+    : /Cyber|Security|безопасн/i.test(name) ? "sec"
+    : /Software/i.test(name) ? "se"
+    : /Information Systems|Management|Business/i.test(name) ? "is"
+    : /Artificial|\bAI\b|Machine Learning|Robotics|Intelligent/i.test(name) ? "ai" : "cs";
+  const fieldsOf = (p) => new Set([...p.programs.map((g) => fieldOf(g.name)), ...(p.other || []).map((o) => o.field)]);
 
   // theme
   const themeBtn = $("themeBtn");
@@ -241,6 +272,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   // key facts: nearest deadlines
   const allDl = [];
   P.forEach((p) => p.deadlines.forEach((d) => allDl.push({ ...d, who: p.uni })));
+  P.forEach((p) => (p.other || []).forEach((o) => (o.deadlines || []).forEach((d) => allDl.push({ ...d, who: p.uni + ", " + o.name }))));
   window.EXTRA_DATES.forEach((d) => allDl.push({ ...d, who: "" }));
   const upcoming = allDl.filter((d) => new Date(d.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
   const kf = [];
@@ -289,12 +321,13 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   const svg = $("mapSvg");
 
   function filtered() {
-    const top = $("fTop").checked, moi = $("fMoi").checked, bol = $("fBol").checked, fund = $("fFund").value;
+    const top = $("fTop").checked, moi = $("fMoi").checked, bol = $("fBol").checked, grp = $("fGroup").value, fld = $("fField").value;
     return P.filter((p) => p.region === state.region
       && (!top || p.top)
       && (!moi || p.moi === "yes" || p.moi === "likely")
       && (!bol || p.bolashak)
-      && (!fund || p.funding === fund));
+      && (!grp || group(p) === grp)
+      && (!fld || fieldsOf(p).has(fld)));
   }
 
   function drawMap(list) {
@@ -333,6 +366,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
     const tags = [];
     if (p.top) tags.push(`<span class="tag star">★ приоритет</span>`);
     tags.push(`<span class="tag ${p.chance}">шансы: ${CH[p.chance]}</span>`);
+    tags.push(`<span class="tag grp${group(p)}">группа ${group(p) === "A" ? "А" : "Б"}</span>`);
     tags.push(`<span class="tag">${FUND[p.funding]}</span>`);
     if (p.bolashak) tags.push(`<span class="tag">в списке «Болашака»</span>`);
     if (MOI[p.moi]) tags.push(`<span class="tag">${MOI[p.moi]}</span>`);
@@ -348,8 +382,20 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
       <div><div class="label">Деньги</div>${esc(p.money)}</div>
       <div><div class="label">Почему подходит</div>${esc(p.why)}</div>
       ${p.unverified ? `<div class="unv">Не подтверждено: ${esc(p.unverified)}</div>` : ""}
+      ${p.other && p.other.length ? `<details class="other"${$("fField").value && !p.programs.some((g) => fieldOf(g.name) === $("fField").value) ? " open" : ""}><summary>Другие специальности (${p.other.length})</summary>${p.other.map(otherBlock).join("")}</details>` : ""}
       <div><div class="label">Официальные источники</div><div class="links">${p.sources.map((s) => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join("")}</div></div>
     </article>`;
+  }
+
+  function otherBlock(o) {
+    return `<div class="oprog">
+      <div class="ohead"><b>${esc(o.name)}</b> <span class="tag">${FIELD[o.field]}</span> <span class="tag ${o.chance}">шансы: ${CH[o.chance]}</span></div>
+      <ul>${o.req.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+      <div class="dl">${o.deadlines && o.deadlines.length ? o.deadlines.map((d) => `<span>${fmt(d.date)}${d.estimate ? '<span class="est">оценка</span>' : ""} — ${esc(d.label)}</span>`).join("") : "<span>Срок: не подтверждено</span>"}</div>
+      ${o.money ? `<div>${esc(o.money)}</div>` : ""}
+      ${o.unverified ? `<div class="unv">Не подтверждено: ${esc(o.unverified)}</div>` : ""}
+      <div class="links">${o.src.map((s) => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join("")}</div>
+    </div>`;
   }
 
   function render() {
@@ -379,7 +425,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   });
   $("cityReset").addEventListener("click", () => { state.city = null; render(); });
   document.querySelectorAll("#regionSeg button").forEach((b) => b.addEventListener("click", () => { state.region = b.dataset.region; state.city = null; render(); }));
-  ["fTop", "fMoi", "fBol", "fFund"].forEach((id) => $(id).addEventListener("change", () => { state.city = null; render(); }));
+  ["fTop", "fMoi", "fBol", "fGroup", "fField"].forEach((id) => $(id).addEventListener("change", () => { state.city = null; render(); }));
   render();
 
   // ---------- timeline ----------
@@ -402,7 +448,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   // ---------- chances ----------
   const order = { high: 0, mid: 1, low: 2 };
   $("chanceBody").innerHTML = [...P].sort((a, b) => order[a.chance] - order[b.chance] || (a.region > b.region ? -1 : 1))
-    .map((p) => `<tr><td><b>${esc(p.uni)}</b><br><span style="color:var(--muted)">${esc(p.programs.find((g) => g.best).name)}</span></td><td>${esc(p.country)}</td><td><span class="tag ${p.chance}">${CH[p.chance]}</span></td><td>${esc(p.chanceWhy)}</td></tr>`).join("");
+    .map((p) => `<tr><td><b>${esc(p.uni)}</b><br><span style="color:var(--muted)">${esc(p.programs.find((g) => g.best).name)}</span></td><td>${group(p) === "A" ? "А" : "Б"}</td><td>${esc(p.country)}</td><td><span class="tag ${p.chance}">${CH[p.chance]}</span></td><td>${esc(p.chanceWhy)}</td></tr>`).join("");
 
   // ---------- scholarships ----------
   $("schol").innerHTML = window.SCHOLARSHIPS.map((s) => `<article class="card">
