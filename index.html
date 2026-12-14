@@ -163,6 +163,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   <section id="map">
     <h2>Карта программ</h2>
     <p class="lead">Нажмите на город, чтобы увидеть вузы. ★ в карточке — лучшая программа для меня в этом вузе. Ниже в карточке — другие специальности того же вуза, куда можно подать с дипломом CS.</p>
+    <p class="lead">Мой бакалавриат в AITU длится 3 года. Многие вузы США и Канады, а также Швеция требуют 4-летний диплом. В каждой карточке есть пометка «3-летний бакалавр» со ссылкой на правило вуза. Вузы, где такой диплом не принимают, по умолчанию скрыты.</p>
     <div class="groups">
       <div class="grp"><b>Группа А — подаю сам, полное покрытие</b><span>Учёбу оплачивает стипендия, которую даёт сам вуз или страна (Stipendium Hungaricum, региональные стипендии Италии по доходу). «Болашак» не нужен.</span></div>
       <div class="grp"><b>Группа Б — сильные вузы через «Болашак»</b><span>Сначала получаю безусловное зачисление (оффер), потом с ним подаю на «Болашак», который оплачивает учёбу и проживание.</span></div>
@@ -177,6 +178,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
       <label class="chip"><input type="checkbox" id="fTop"> только ★ приоритет</label>
       <label class="chip"><input type="checkbox" id="fMoi"> без IELTS (MOI)</label>
       <label class="chip"><input type="checkbox" id="fBol"> в списке «Болашака»</label>
+      <label class="chip"><input type="checkbox" id="fDeg" checked> скрыть, где 3-летний бакалавр не принимают</label>
       <select class="chip" id="fGroup" aria-label="Группа">
         <option value="">обе группы</option>
         <option value="A">А — сам, полное покрытие</option>
@@ -245,6 +247,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   const CH = { high: "высокие", mid: "средние", low: "низкие" };
   const FUND = { full: "полная стипендия", income: "по доходу / льготно", paid: "платно → «Болашак»" };
   const MOI = { yes: "MOI вместо IELTS", likely: "сертификат не указан" };
+  const DEG = { yes: { t: "принимают", c: "high" }, likely: { t: "скорее да", c: "" }, cond: { t: "по ситуации", c: "mid" }, unknown: { t: "не подтверждено", c: "" }, no: { t: "не принимают", c: "low" } };
   const FIELD = { cs: "Computer Science", ai: "AI / ML", ds: "Data Science", se: "Software Engineering", sec: "Кибербезопасность", is: "Инф. системы / управление IT", other: "Другое" };
   const group = (p) => (p.funding === "paid" ? "B" : "A");
   // направление основной программы — по названию; у других специальностей поле field задано явно
@@ -271,8 +274,8 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
 
   // key facts: nearest deadlines
   const allDl = [];
-  P.forEach((p) => p.deadlines.forEach((d) => allDl.push({ ...d, who: p.uni })));
-  P.forEach((p) => (p.other || []).forEach((o) => (o.deadlines || []).forEach((d) => allDl.push({ ...d, who: p.uni + ", " + o.name }))));
+  P.filter((p) => p.deg3 !== "no").forEach((p) => p.deadlines.forEach((d) => allDl.push({ ...d, who: p.uni })));
+  P.filter((p) => p.deg3 !== "no").forEach((p) => (p.other || []).forEach((o) => (o.deadlines || []).forEach((d) => allDl.push({ ...d, who: p.uni + ", " + o.name }))));
   window.EXTRA_DATES.forEach((d) => allDl.push({ ...d, who: "" }));
   const upcoming = allDl.filter((d) => new Date(d.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
   const kf = [];
@@ -321,8 +324,9 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   const svg = $("mapSvg");
 
   function filtered() {
-    const top = $("fTop").checked, moi = $("fMoi").checked, bol = $("fBol").checked, grp = $("fGroup").value, fld = $("fField").value;
+    const top = $("fTop").checked, moi = $("fMoi").checked, bol = $("fBol").checked, grp = $("fGroup").value, fld = $("fField").value, deg = $("fDeg").checked;
     return P.filter((p) => p.region === state.region
+      && (!deg || p.deg3 !== "no")
       && (!top || p.top)
       && (!moi || p.moi === "yes" || p.moi === "likely")
       && (!bol || p.bolashak)
@@ -370,6 +374,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
     tags.push(`<span class="tag">${FUND[p.funding]}</span>`);
     if (p.bolashak) tags.push(`<span class="tag">в списке «Болашака»</span>`);
     if (MOI[p.moi]) tags.push(`<span class="tag">${MOI[p.moi]}</span>`);
+    tags.push(`<span class="tag ${DEG[p.deg3].c}">3-летний бакалавр: ${DEG[p.deg3].t}</span>`);
     const dls = p.deadlines.length
       ? p.deadlines.map((d) => `<span>${fmt(d.date)}${d.estimate ? '<span class="est">оценка</span>' : ""} — ${esc(d.label)}</span>`).join("")
       : `<span>не подтверждено</span>`;
@@ -377,6 +382,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
       <div><h3>${esc(p.uni)}</h3><div class="where">${esc(p.city)}, ${esc(p.country)}</div></div>
       <div class="tags">${tags.join("")}</div>
       <div><div class="label">Программы</div><ul class="progs">${p.programs.map((g) => `<li class="${g.best ? "best" : ""}">${esc(g.name)}</li>`).join("")}</ul></div>
+      <div><div class="label">3-летний бакалавриат (AITU)</div>${esc(p.deg3Note)}${p.deg3Src ? ` <a href="${esc(p.deg3Src.u)}" target="_blank" rel="noopener">${esc(p.deg3Src.t)}</a>` : ""}</div>
       <div><div class="label">Требования</div><ul>${p.requirements.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>
       <div><div class="label">Дедлайн</div><div class="dl">${dls}</div></div>
       <div><div class="label">Деньги</div>${esc(p.money)}</div>
@@ -425,7 +431,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   });
   $("cityReset").addEventListener("click", () => { state.city = null; render(); });
   document.querySelectorAll("#regionSeg button").forEach((b) => b.addEventListener("click", () => { state.region = b.dataset.region; state.city = null; render(); }));
-  ["fTop", "fMoi", "fBol", "fGroup", "fField"].forEach((id) => $(id).addEventListener("change", () => { state.city = null; render(); }));
+  ["fTop", "fMoi", "fBol", "fDeg", "fGroup", "fField"].forEach((id) => $(id).addEventListener("change", () => { state.city = null; render(); }));
   render();
 
   // ---------- timeline ----------

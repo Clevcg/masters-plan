@@ -20,12 +20,13 @@ window.PROGRAMS = [
       { name: "MS Artificial Intelligence", best: true },
       { name: "MS Computer Science" }
     ],
-    funding: "paid", bolashak: true, moi: "yes",
+    funding: "paid", bolashak: true, moi: "no",
+    deg3: "yes", deg3Note: "Khoury: принимают, если это полный бакалавриат; в транскрипте нужно минимум 4 семестра.", deg3Src: { t: "Khoury FAQ", u: "https://www.khoury.northeastern.edu/apply/masters-apply/masters-admissions-questions/" },
     requirements: [
       "GPA от 3.0 из 4.0",
       "GRE не нужен (test-optional)",
       "IELTS 6.5 / TOEFL 90 — рекомендуемые",
-      "Тест можно не сдавать при 4-летнем дипломе вуза с обучением на английском (уточнить у приёмной комиссии)"
+      "Без теста — только при 4-летнем дипломе с обучением на английском; диплом AITU 3-летний, значит нужен IELTS/TOEFL"
     ],
     deadlines: [{ date: "2027-06-15", label: "Fall 2027, для подающих из-за рубежа (rolling)", estimate: false }],
     money: "$1,922 за кредит (2026-27), 32 кредита ≈ $61,500 только обучение. Оплата — через «Болашак».",
@@ -61,6 +62,7 @@ window.PROGRAMS = [
       { name: "MS Computer Science" }
     ],
     funding: "paid", bolashak: true, moi: "likely",
+    deg3: "cond", deg3Note: "GRS (MS CS, MS AI): нужен 4-летний диплом или эквивалент; с другими 3-летними дипломами просят прислать транскрипт на оценку. Для MS Data Science правило не найдено.", deg3Src: { t: "BU GRS FAQ", u: "https://www.bu.edu/cas/admissions/ma-ms/frequently-asked-questions/" },
     requirements: [
       "Минимального GPA нет, оценка целостная",
       "GRE не нужен",
@@ -99,6 +101,7 @@ window.PROGRAMS = [
       { name: "MS Data Science (residential)" }
     ],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "yes", deg3Note: "Luddy: «рассматриваем 3- и 4-летний бакалавриат».", deg3Src: { t: "Luddy — подача", u: "https://luddy.iu.edu/admissions/graduate/index.html" },
     requirements: [
       "GPA от 3.0",
       "GRE необязателен",
@@ -137,6 +140,7 @@ window.PROGRAMS = [
     uni: "University of Illinois Chicago", top: false,
     programs: [{ name: "MS Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "unknown",
+    deg3: "cond", deg3Note: "Эквивалентность решает Office of Admissions; бизнес-школа (MS Business Analytics) пишет, что 3-летний диплом обычно не равен американскому.", deg3Src: { t: "UIC Business — FAQ", u: "https://business.uic.edu/graduate/degrees/graduate-international-applicants/" },
     requirements: [
       "GPA от 3.0 (или 3.5 за последние 60 часов)",
       "GRE обязателен для иностранцев: в среднем от 300 (Verbal от 140)",
@@ -172,6 +176,7 @@ window.PROGRAMS = [
       { name: "MS Computer Science (порог 3.25 за последние 60 часов)" }
     ],
     funding: "paid", bolashak: true, moi: "yes",
+    deg3: "no", deg3Note: "SCAI (CS, Software Engineering, Data Science) требует эквивалент 4-летнего бакалавриата.", deg3Src: { t: "SCAI — FAQ", u: "https://scai.engineering.asu.edu/graduate-admissions/" },
     requirements: [
       "Data Science: GPA от 3.0 за последние 60 часов бакалавриата",
       "CS: GPA от 3.25 за последние 60 часов",
@@ -181,8 +186,8 @@ window.PROGRAMS = [
     deadlines: [{ date: "2026-12-31", label: "Приоритетный (на странице год не указан)", estimate: true }],
     money: "Базовая плата для нерезидентов $29,196 (2026-27, по 9 кредитов в семестр) + сборы. Сбор за заявку $120.",
     why: "Большой инженерный вуз, принимает справку MOI. Последние семестры сильные — это важно, т.к. считают последние 60 часов. Есть в списке «Болашака».",
-    chance: "mid",
-    chanceWhy: "Подходит по Data Science; на CS шанс зависит от пересчёта последних 60 часов. Приоритетный срок ближайший — подавать сразу.",
+    chance: "low",
+    chanceWhy: "Нужен 4-летний бакалавриат — с 3-летним дипломом AITU напрямую не возьмут. Подходит по Data Science; на CS шанс зависит от пересчёта последних 60 часов. Приоритетный срок ближайший — подавать сразу.",
     other: [
       { name: "MS Software Engineering", field: "se", chance: "mid",
         req: ["Calculus 1 и 2 (рекомендованы Calculus 3 и дискретная математика)", "Английский: IELTS/TOEFL/PTE/Duolingo не старше 2 лет"],
@@ -203,6 +208,7 @@ window.PROGRAMS = [
     uni: "Syracuse University", top: false,
     programs: [{ name: "MS Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "yes", deg3Note: "3-летний бакалавриат из стран Болонского процесса (Казахстан — член с 2010) признаётся равным американскому.", deg3Src: { t: "Syracuse — эквивалентность", u: "https://www.syracuse.edu/admissions-aid/apply/international/graduate/equivalence-us-bachelors/" },
     requirements: [
       "Минимального GPA и GRE нет (средний GPA принятых — 3.3)",
       "GRE необязателен для Fall 2027",
@@ -240,6 +246,7 @@ window.PROGRAMS = [
       { name: "MS Artificial Intelligence (не проверено)" }
     ],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "yes", deg3Note: "3-летний бакалавриат из полноправной страны Болонского процесса считается достаточным.", deg3Src: { t: "GMU — правила приёма", u: "https://catalog.gmu.edu/admissions/graduate-policies/" },
     requirements: [
       "IELTS 6.5 / TOEFL 80 (до 21.01.2026), без минимума по секциям",
       "Нужны курсы: Calculus I–II, ООП, дискретная математика, архитектура ЭВМ, алгоритмы, теория автоматов",
@@ -265,6 +272,7 @@ window.PROGRAMS = [
     uni: "NYU Tandon School of Engineering", top: false,
     programs: [{ name: "MS Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "cond", deg3Note: "3-летние дипломы не принимают, кроме болонских бакалавров по инженерии или смежной области с 180+ ECTS — нужно подтвердить объём ECTS у AITU.", deg3Src: { t: "Tandon — требования", u: "https://engineering.nyu.edu/admissions/graduate/apply/admissions-requirements" },
     requirements: [
       "GPA от 3.0",
       "GRE необязателен",
@@ -299,6 +307,7 @@ window.PROGRAMS = [
       { name: "MSc Artificial Intelligence (отдельная программа — только платно)" }
     ],
     funding: "full", bolashak: false, moi: "likely",
+    deg3: "likely", deg3Note: "Венгерский BSc сам длится 3 года; отдельного запрета на 3-летние дипломы не найдено.",
     requirements: [
       "Сертификат по английскому на страницах не указан; уровень проверяют на собеседовании на английском (уточнить)",
       "Онлайн-тест + собеседование",
@@ -347,6 +356,7 @@ window.PROGRAMS = [
       { name: "MSc Computer Science" }
     ],
     funding: "full", bolashak: true, moi: "unknown",
+    deg3: "likely", deg3Note: "Отдельного запрета на 3-летние дипломы не найдено.",
     requirements: [
       "Требования к английскому и вступительным — не подтверждено (страница программы не проверена)",
       "Платная подача: сбор 150 USD + вступительный экзамен 350 USD"
@@ -379,6 +389,7 @@ window.PROGRAMS = [
       { name: "MSc Computer Science" }
     ],
     funding: "income", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "В Италии магистратура идёт после 3-летнего бакалавриата (180 ECTS); точные условия — в call Пизы.",
     requirements: [
       "Английский B2: IELTS, Cambridge, TOEFL или Trinity",
       "Приём MOI на странице не упомянут"
@@ -424,6 +435,7 @@ window.PROGRAMS = [
       { name: "MSc Computer Science" }
     ],
     funding: "income", bolashak: true, moi: "unknown",
+    deg3: "yes", deg3Note: "«Минимум 3-летний бакалавриат (или эквивалент)».", deg3Src: { t: "Padova — Cybersecurity", u: "https://apply.unipd.it/courses/course/93-cybersecurity" },
     requirements: [
       "Сертификат по английскому — если требуется программой (уровень не подтверждён)",
       "Отбор — академическая комиссия; до 2 программ на заявителя, сбор 60 €"
@@ -460,6 +472,7 @@ window.PROGRAMS = [
     uni: "University of Bologna", top: false,
     programs: [{ name: "Laurea Magistrale in Artificial Intelligence", best: true }],
     funding: "income", bolashak: true, moi: "unknown",
+    deg3: "yes", deg3Note: "Минимум — 3-летний бакалавриат (180 ECTS) по CS и смежным, или зарубежный эквивалент.", deg3Src: { t: "Bologna AI — как поступить", u: "https://corsi.unibo.it/2cycle/artificial-intelligence/how-to-enrol" },
     requirements: [
       "Бакалавр по CS или смежной области (180 ECTS); при подаче — транскрипт минимум на 150 ECTS",
       "Английский B2 (IELTS 5.5–6.5 в списке принимаемых)",
@@ -483,6 +496,7 @@ window.PROGRAMS = [
     uni: "University of Glasgow", top: false,
     programs: [{ name: "MSc Computing Science (1 год)", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "Британский бакалавриат сам 3-летний; таблицы для Казахстана на странице страны нет.", deg3Src: { t: "Glasgow — Казахстан", u: "https://www.gla.ac.uk/international/country/kazakhstan/" },
     requirements: [
       "Эквивалент UK 2:1 с профилем Computing",
       "IELTS 6.5 (Writing 6.5, остальные ≥ 6.0 — или Writing 6.0 и остальные ≥ 6.5)"
@@ -511,6 +525,7 @@ window.PROGRAMS = [
     uni: "RWTH Aachen University", top: false,
     programs: [{ name: "MSc Data Science / Computer Science (на английском)", best: true }],
     funding: "paid", bolashak: true, moi: "unknown",
+    deg3: "likely", deg3Note: "Нужен первый диплом по CS/математике/физике; срок не оговорён.",
     requirements: ["Не подтверждено: страница программы не проверена"],
     deadlines: [{ date: "2027-03-01", label: "Магистратура без NC, другие страны (1 дек — 1 мар; год не указан)", estimate: true }],
     money: "Обучение в государственных вузах Германии почти бесплатное; жизнь — через «Болашак». Точные суммы — не подтверждено.",
@@ -530,6 +545,7 @@ window.PROGRAMS = [
       { name: "MS Computer Science" }
     ],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "yes", deg3Note: "Для стран Болонского процесса — бакалавриат от 3 лет со средним B за последние 2 года.", deg3Src: { t: "OSU EECS AI", u: "https://engineering.oregonstate.edu/academics/programs/artificial-intelligence/graduate" },
     requirements: [
       "Средний балл B (3.0 из 4.0) за последние два года бакалавриата",
       "GRE не нужен",
@@ -552,6 +568,7 @@ window.PROGRAMS = [
     uni: "Iowa State University", top: false,
     programs: [{ name: "MS Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "cond", deg3Note: "Не принимают 3-летние дипломы Индии, Бангладеш, Канады, Непала, Пакистана; остальные страны — индивидуально.", deg3Src: { t: "ISU Graduate College", u: "https://www.grad-college.iastate.edu/future" },
     requirements: [
       "Успешные абитуриенты — средний балл около B (3.0 из 4.0)",
       "GRE: после зачисления нужен, если не одобрено освобождение (условия: GPA от 3.0 и не больше трёх «C» по CS/математике)",
@@ -576,6 +593,7 @@ window.PROGRAMS = [
     uni: "Texas Tech University", top: false,
     programs: [{ name: "MS Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "unknown", deg3Note: "Нужен диплом с «существенно похожими» требованиями; про 3-летние дипломы прямо не сказано (по старому проекту правил — не принимали).", deg3Src: { t: "TTU OP 64.01", u: "https://www.depts.ttu.edu/opmanual/op64.01.php" },
     requirements: [
       "IELTS Academic 6.5 (Казахстана нет в списке стран без теста)",
       "Минимальный GPA и GRE на странице не указаны"
@@ -597,6 +615,7 @@ window.PROGRAMS = [
     uni: "University of Houston", top: false,
     programs: [{ name: "MS Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "unknown", deg3Note: "Эквивалентность решает Graduate School; ряд факультетов UH требует эквивалент 4-летнего бакалавриата. Для CS правило не найдено.", deg3Src: { t: "UH — сертификация дипломов", u: "https://publications.uh.edu/content.php?catoid=50&navoid=18891" },
     requirements: [
       "IELTS Academic 6.5 (диплом из Казахстана не освобождает)",
       "Минимальный GPA для поступления не указан"
@@ -626,6 +645,7 @@ window.PROGRAMS = [
     uni: "University of Central Florida", top: false,
     programs: [{ name: "MS Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "likely",
+    deg3: "unknown", deg3Note: "Нужен эквивалент американского бакалавриата по оценке WES/JS&A; про 3-летние дипломы правила не найдено.", deg3Src: { t: "UCF — требования для иностранцев", u: "https://graduate.ucf.edu/faq/what-are-the-graduate-requirements-for-international-students" },
     requirements: [
       "GRE обязателен",
       "IELTS 7.0 / TOEFL 91 — не нужен при дипломе вуза с обучением на английском (уточнить)"
@@ -658,6 +678,7 @@ window.PROGRAMS = [
     uni: "Johns Hopkins University", top: false,
     programs: [{ name: "MSE Computer Science (есть AI-трек)", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "yes", deg3Note: "Whiting: «не различаем 3- и 4-летний диплом».", deg3Src: { t: "JHU — общие требования", u: "https://engineering.jhu.edu/admissions/graduate-admissions/full-time-programs/how-to-apply/general-application-requirements/" },
     requirements: [
       "GRE не нужен",
       "IELTS от 7.0 / TOEFL от 100",
@@ -690,6 +711,7 @@ window.PROGRAMS = [
     uni: "University of Calgary", top: true,
     programs: [{ name: "Master of Data Science and Analytics (MDSA), 12 месяцев, со стажировкой", best: true }],
     funding: "paid", bolashak: true, moi: "unknown",
+    deg3: "no", deg3Note: "Профессиональные магистратуры требуют 4-летний бакалавриат.", deg3Src: { t: "Calgary — требования", u: "https://science.ucalgary.ca/future-students/professional-programs/application-information" },
     requirements: [
       "GPA от 3.0 из 4.0 за последние два года учёбы",
       "Курсы по программированию, статистике и матанализу/линейной алгебре — каждый на B и выше",
@@ -698,8 +720,8 @@ window.PROGRAMS = [
     deadlines: [{ date: "2027-03-01", label: "Сентябрь, иностранцы (год не указан)", estimate: true }],
     money: "Стоимость не подтверждена. Оплата — через «Болашак».",
     why: "Короткая практическая программа по Data Science, порог считают по последним двум годам. Есть в списке «Болашака».",
-    chance: "mid",
-    chanceWhy: "Подходите, если средний балл за последние два года от 3.0 и профильные курсы не ниже B.",
+    chance: "low",
+    chanceWhy: "Нужен 4-летний бакалавриат — с 3-летним дипломом AITU напрямую не возьмут. Подходите, если средний балл за последние два года от 3.0 и профильные курсы не ниже B.",
     other: [
       { name: "Master of Information Security and Privacy (MISP)", field: "sec", chance: "mid",
         req: ["4-летний бакалавр", "Минимум 3.00 за последние 60 кредитов"],
@@ -718,6 +740,7 @@ window.PROGRAMS = [
       { name: "Master of Data Analytics" }
     ],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "no", deg3Note: "MSc CS требует 4-летний Honours-диплом или эквивалент; Western предупреждает, что часть 3-летних дипломов не подходит.", deg3Src: { t: "Western CS — программа", u: "https://grad.uwo.ca/admissions/programs/program.cfm?p=37" },
     requirements: [
       "MSc CS: средний балл не ниже 78% (B+)",
       "IELTS Academic 6.5, каждая часть не ниже 6",
@@ -729,8 +752,8 @@ window.PROGRAMS = [
     ],
     money: "Стоимость не подтверждена. Оплата — через «Болашак».",
     why: "Есть вариант без диссертации (по курсам). Есть в списке «Болашака».",
-    chance: "mid",
-    chanceWhy: "Порог 78%: всё зависит от того, как вуз переведёт казахстанскую шкалу.",
+    chance: "low",
+    chanceWhy: "Нужен 4-летний бакалавриат — с 3-летним дипломом AITU напрямую не возьмут. Порог 78%: всё зависит от того, как вуз переведёт казахстанскую шкалу.",
     sources: [
       { t: "MSc Computer Science", u: "https://grad.uwo.ca/admissions/program.cfm?p=37" },
       { t: "Master of Data Analytics", u: "https://grad.uwo.ca/admissions/program.cfm?p=272" }
@@ -742,6 +765,7 @@ window.PROGRAMS = [
     uni: "Dalhousie University", top: false,
     programs: [{ name: "Master of Applied Computer Science (MACSc), со стажировкой", best: true }],
     funding: "paid", bolashak: true, moi: "likely",
+    deg3: "no", deg3Note: "Нужен эквивалент 4-летнего бакалавриата.", deg3Src: { t: "MACSc", u: "https://www.dal.ca/study/programs/graduate-professional/applied-computer-science-macsc.html" },
     requirements: [
       "GPA от 3.0, важнее технические курсы",
       "IELTS 7 / TOEFL 92 — «если требуется»",
@@ -750,8 +774,8 @@ window.PROGRAMS = [
     deadlines: [{ date: "2027-04-01", label: "Сентябрь, иностранцы (год не указан)", estimate: true }],
     money: "Стоимость не указана. Оплата — через «Болашак».",
     why: "Прикладная программа со стажировкой и поздним сроком подачи. Есть в списке «Болашака».",
-    chance: "mid",
-    chanceWhy: "Помогут проекты и собеседование; смотрят прежде всего технические курсы.",
+    chance: "low",
+    chanceWhy: "Нужен 4-летний бакалавриат — с 3-летним дипломом AITU напрямую не возьмут. Помогут проекты и собеседование; смотрят прежде всего технические курсы.",
     sources: [{ t: "MACSc", u: "https://www.dal.ca/academics/programs/graduate/applied-computer-science.html" }],
     unverified: "Когда IELTS не нужен, стоимость, сбор за заявку."
   },
@@ -762,6 +786,7 @@ window.PROGRAMS = [
     uni: "University of Aberdeen", top: true,
     programs: [{ name: "MSc Artificial Intelligence (12 месяцев)", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "yes", deg3Note: "Для Казахстана: минимум «Bakalavr, Specialist Diploma, Magister».", deg3Src: { t: "Aberdeen — Казахстан", u: "https://www.abdn.ac.uk/study/international/country-territory/kazakhstan/entry/" },
     requirements: [
       "Диплом по Computing Science на уровне 2:2",
       "Таблица для Казахстана (шкала 4.0): 2:2 = 2.80–3.19, 2:1 = 3.20–3.66",
@@ -790,6 +815,7 @@ window.PROGRAMS = [
       { name: "MSc Data Science" }
     ],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "Есть таблица пересчёта оценок для Казахстана; срок не оговорён.", deg3Src: { t: "Loughborough — Казахстан", u: "https://www.lboro.ac.uk/international/country/kazakhstan/applicationinformation/" },
     requirements: [
       "2:2 по компьютерной специальности, пройдены курсы программирования",
       "Таблица для Казахстана (шкала 4.0): 2:1 = 3.0, 2:2 = 2.6",
@@ -811,6 +837,7 @@ window.PROGRAMS = [
     uni: "University of Dundee", top: false,
     programs: [{ name: "MSc Artificial Intelligence (12 месяцев)", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "yes", deg3Note: "На страницах программ для Казахстана указан Bakalavr.", deg3Src: { t: "Dundee — Казахстан", u: "https://www.dundee.ac.uk/countries/kazakhstan" },
     requirements: [
       "2:2 по computing, IT, software engineering или близкой специальности",
       "IELTS 6.5 (Writing 6.0, Speaking 6.0, Listening и Reading 5.5)"
@@ -834,6 +861,7 @@ window.PROGRAMS = [
     uni: "University of Twente", top: false,
     programs: [{ name: "MSc Computer Science (2 года)", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "cond", deg3Note: "Обязательна проверка диплома (eligibility check); по таблице вуза часть 3-летних дипломов принимают только с отличием.", deg3Src: { t: "Twente — международные дипломы", u: "https://www.utwente.nl/en/education/master/admission-requirements/" },
     requirements: [
       "Если страны нет в таблице — средний балл не ниже 70% от максимума",
       "В бакалавриате: от 60 ECTS по CS, от 20 ECTS математики, от 15 ECTS исследовательских проектов",
@@ -865,6 +893,7 @@ window.PROGRAMS = [
     uni: "University of Helsinki", top: false,
     programs: [{ name: "Master's Programme in Data Science (2 года, 120 ECTS)", best: true }],
     funding: "paid", bolashak: true, moi: "unknown",
+    deg3: "yes", deg3Note: "Нужен бакалавриат, который даёт право на магистратуру в стране выдачи.", deg3Src: { t: "Helsinki — eligibility", u: "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/eligibility-apply" },
     requirements: ["Бакалавр с курсами, относящимися к программе", "Подтверждение английского; критерии — на Studyinfo.fi (не проверено)"],
     deadlines: [{ date: "2027-01-19", label: "Приём заявок 05–19.01.2027, приём на осень 2027", estimate: false }],
     money: "15 000 € в год для non-EU. Стипендии вуза — скидка 50% или 100% на обучение (чаще 50%). Оплата — через «Болашак».",
@@ -886,6 +915,7 @@ window.PROGRAMS = [
       { name: "MSc Computer Science" }
     ],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "no", deg3Note: "Для Казахстана общим требованиям соответствует только Bakalavr «не менее 4 лет».", deg3Src: { t: "University Admissions — Казахстан", u: "https://www.universityadmissions.se/en/apply-to-masters/provide-application-documents-masters/country-instructions/kazakhstan/" },
     requirements: [
       "Бакалавриат, равный шведскому; выпускники 2027 года могут подавать",
       "IELTS 6.5, каждая часть не ниже 5.5 (обучение на английском в Казахстане не засчитывается)",
@@ -898,7 +928,7 @@ window.PROGRAMS = [
     money: "Большинство двухлетних программ — около SEK 385,000 за весь срок. Есть KTH Scholarship. Оплата — через «Болашак».",
     why: "Один из сильнейших технических вузов Европы, программа по машинному обучению. Есть в списке «Болашака».",
     chance: "low",
-    chanceWhy: "Берут около 31% подходящих кандидатов; очень высокий конкурс по оценкам.",
+    chanceWhy: "Нужен 4-летний бакалавриат — с 3-летним дипломом AITU напрямую не возьмут. Берут около 31% подходящих кандидатов; очень высокий конкурс по оценкам.",
     sources: [
       { t: "Как подать", u: "https://www.kth.se/en/studies/master/admissions/how-to-apply-for-masters-studies-1.68487" },
       { t: "Требования", u: "https://www.kth.se/en/studies/master/admissions/entry-requirements-for-master-s-studies-1.6915" },
@@ -916,6 +946,7 @@ window.PROGRAMS = [
       { name: "MSc Data Science" }
     ],
     funding: "income", bolashak: true, moi: "unknown",
+    deg3: "likely", deg3Note: "В Италии магистратура идёт после 3-летнего бакалавриата; точные условия — в call.",
     requirements: [
       "Бакалавриат от 3 лет по профильной специальности",
       "Английский или итальянский на уровне B2",
@@ -937,6 +968,7 @@ window.PROGRAMS = [
     uni: "University of Szeged", top: false,
     programs: [{ name: "MSc Computer Science", best: true }],
     funding: "full", bolashak: true, moi: "unknown",
+    deg3: "likely", deg3Note: "Отдельного запрета на 3-летние дипломы не найдено.",
     requirements: [
       "Бакалавриат по CS или близкой специальности",
       "IELTS 5.5 / TOEFL iBT 72",
@@ -964,6 +996,7 @@ window.PROGRAMS = [
       { name: "Master of Computing, специализация AI (2 года)" }
     ],
     funding: "paid", bolashak: true, moi: "unknown",
+    deg3: "cond", deg3Note: "Master of AI (1 год) требует 4-летний бакалавриат; 2-летний Master of Computing — правило не найдено.",
     requirements: [
       "Master of AI: 4-летний бакалавриат по IT / Computational Science / Engineering",
       "IELTS Academic 6.0, каждая часть не ниже 6.0",
@@ -992,6 +1025,7 @@ window.PROGRAMS = [
       { name: "Master of Artificial Intelligence" }
     ],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "Нужен бакалавр или признанный зарубежный эквивалент; для Казахстана правило не опубликовано.", deg3Src: { t: "Auckland — требования к магистратуре", u: "https://www.auckland.ac.nz/en/study/applications-and-admissions/entry-requirements/postgraduate-entry-requirements/research-postgraduate-entry-requirements.html" },
     requirements: [
       "Средний балл по шкале вуза (GPE) от 4.0 — перевод казахстанского GPA не проверен",
       "Data Science (180 баллов): CS + статистика в бакалавриате",
@@ -1016,6 +1050,7 @@ window.PROGRAMS = [
     uni: "The Ohio State University", top: true,
     programs: [{ name: "MS Computer Science and Engineering", best: true }],
     funding: "paid", bolashak: true, moi: "unknown",
+    deg3: "no", deg3Note: "Graduate School: «3-летний диплом не допускается» (только после магистратуры или доп. года учёбы).", deg3Src: { t: "OSU Graduate School Handbook", u: "https://gradsch.osu.edu/graduate-school-handbook-gsh/gsh-section-2-admissions" },
     requirements: [
       "Минимальный cGPA 3.0; у большинства принятых — около 3.5",
       "GRE не требуется",
@@ -1026,7 +1061,7 @@ window.PROGRAMS = [
     money: "Стоимость на странице не проверена. Оплата — через «Болашак».",
     why: "Сильный и большой CS-факультет в США, без GRE. Есть в списке «Болашака».",
     chance: "low",
-    chanceWhy: "Формальный минимум 3.0, но у большинства принятых около 3.5 — высокий конкурс.",
+    chanceWhy: "Нужен 4-летний бакалавриат — с 3-летним дипломом AITU напрямую не возьмут. Формальный минимум 3.0, но у большинства принятых около 3.5 — высокий конкурс.",
     sources: [{ t: "CSE Graduate Admissions", u: "https://cse.osu.edu/graduate/cse-graduate-admissions" }],
     unverified: "Стоимость, требования к английскому, принимают ли MOI."
   },
@@ -1035,6 +1070,7 @@ window.PROGRAMS = [
     uni: "University of Pittsburgh", top: true,
     programs: [{ name: "MS Computer Science (30 кредитов)", best: true }],
     funding: "paid", bolashak: true, moi: "unknown",
+    deg3: "cond", deg3Note: "SCI решает индивидуально; может попросить внешнюю оценку диплома.", deg3Src: { t: "Pitt SCI FAQ", u: "https://www.sci.pitt.edu/admissions/graduate-admissions-faqs" },
     requirements: [
       "Средний балл B (3.0) или выше",
       "GRE по желанию",
@@ -1060,6 +1096,7 @@ window.PROGRAMS = [
     uni: "Rutgers University–New Brunswick", top: false,
     programs: [{ name: "MS Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "unknown",
+    deg3: "no", deg3Note: "Справочник School of Graduate Studies требует минимум эквивалент 4-летнего бакалавриата (PDF не открылся, по поиску).", deg3Src: { t: "Rutgers SGS Handbook (PDF)", u: "https://grad.rutgers.edu/sites/default/files/2025-10/SGS-Handbook.pdf" },
     requirements: [
       "Минимального GPA нет",
       "GRE по желанию, но для иностранцев «настоятельно рекомендуется»",
@@ -1070,7 +1107,7 @@ window.PROGRAMS = [
     money: "Стоимость на странице не проверена. Оплата — через «Болашак».",
     why: "Нет формального порога по GPA. Есть в списке «Болашака».",
     chance: "low",
-    chanceWhy: "Иностранцам советуют GRE; высокие требования к базовым курсам.",
+    chanceWhy: "Нужен 4-летний бакалавриат — с 3-летним дипломом AITU напрямую не возьмут. Иностранцам советуют GRE; высокие требования к базовым курсам.",
     other: [
       { name: "MS Data Science (Statistics)", field: "ds", chance: "high",
         req: ["3 рекомендации", "GRE/GMAT не обязательны", "Английский: TOEFL/IELTS/Duolingo или справка об обучении на английском (MOI)"],
@@ -1086,6 +1123,7 @@ window.PROGRAMS = [
     uni: "University of Arizona", top: false,
     programs: [{ name: "MS Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "unknown",
+    deg3: "unknown", deg3Note: "Общего правила нет; College of Information Science принимает 3-летний диплом при 120 кредит-часах. Для CS не найдено.", deg3Src: { t: "Arizona — FAQ", u: "https://grad.arizona.edu/admissions/faqs" },
     requirements: [
       "Типичный минимальный GPA — 3.2",
       "GRE по желанию на осень 2027",
@@ -1107,6 +1145,7 @@ window.PROGRAMS = [
     uni: "Michigan State University", top: false,
     programs: [{ name: "MS Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "unknown",
+    deg3: "no", deg3Note: "MSU «как правило, не принимает» 3-летний бакалавриат.", deg3Src: { t: "MSU — Quick Tips", u: "https://grad.msu.edu/admissions/apply/international-applicants/quick-tips" },
     requirements: [
       "GPA, как правило, не ниже 3.2",
       "GRE рекомендуется, но не обязателен"
@@ -1115,7 +1154,7 @@ window.PROGRAMS = [
     money: "Стоимость на странице не проверена. Оплата — через «Болашак».",
     why: "Крупный исследовательский вуз, GRE не обязателен. Есть в списке «Болашака».",
     chance: "low",
-    chanceWhy: "Обычный порог программы — 3.2.",
+    chanceWhy: "Нужен 4-летний бакалавриат — с 3-летним дипломом AITU напрямую не возьмут. Обычный порог программы — 3.2.",
     sources: [{ t: "MS Computer Science", u: "https://engineering.msu.edu/academics/majors-degrees/computer-science-ms" }],
     unverified: "Срок подачи, английский, стоимость."
   },
@@ -1124,6 +1163,7 @@ window.PROGRAMS = [
     uni: "UC Santa Cruz", top: true,
     programs: [{ name: "MS Computer Science and Engineering", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "no", deg3Note: "С 3-летним дипломом нужен ещё постдипломный диплом или магистратура.", deg3Src: { t: "UCSC — иностранцы", u: "https://graduateadmissions.ucsc.edu/help-for-applicants/international-applicant-information/" },
     requirements: [
       "IELTS overall 7 или TOEFL iBT 89",
       "Средний балл и сбор за заявку на официальной странице не проверены"
@@ -1132,7 +1172,7 @@ window.PROGRAMS = [
     money: "Стоимость не проверена. Оплата — через «Болашак».",
     why: "Калифорнийский университет (UC) в Кремниевой долине. Есть в списке «Болашака».",
     chance: "low",
-    chanceWhy: "Нужен IELTS 7 до 26.01 — очень сжатые сроки.",
+    chanceWhy: "Нужен 4-летний бакалавриат — с 3-летним дипломом AITU напрямую не возьмут. Нужен IELTS 7 до 26.01 — очень сжатые сроки.",
     sources: [
       { t: "Сроки подачи", u: "https://graduateadmissions.ucsc.edu/application-deadlines/" },
       { t: "Требования к тестам", u: "https://graduateadmissions.ucsc.edu/test-score-requirements/" }
@@ -1146,6 +1186,7 @@ window.PROGRAMS = [
     uni: "Leiden University", top: true,
     programs: [{ name: "MSc Computer Science", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "Нужен BA/BSc или эквивалент; про срок не сказано.", deg3Src: { t: "Leiden — требования", u: "https://www.universiteitleiden.nl/en/education/admission-and-application/masters/admission-requirements" },
     requirements: [
       "Иностранный бакалавриат по CS: не меньше 90 EC курсов и проектов по CS (если меньше — подавать не советуют)",
       "IELTS Academic 6.5, каждая часть не ниже 6.0",
@@ -1168,6 +1209,7 @@ window.PROGRAMS = [
     uni: "Vrije Universiteit Amsterdam", top: false,
     programs: [{ name: "MSc Artificial Intelligence", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "yes", deg3Note: "Нужен эквивалент голландского академического бакалавриата (сам он 3-летний); оценка — по Nuffic.", deg3Src: { t: "VU — иностранный диплом", u: "https://vu.nl/en/education/more-about/admissible-non-dutch-diploma-master" },
     requirements: [
       "Бакалавриат по AI или CS, минимум 18 ECTS по AI-предметам",
       "GRE / GMAT не нужны",
@@ -1190,6 +1232,7 @@ window.PROGRAMS = [
     uni: "Radboud University", top: false,
     programs: [{ name: "MSc Computing Science — Data Science and AI", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "Отдельного правила о 3-летних дипломах не найдено.",
     requirements: [
       "Бакалавриат по CS или AI, равный нидерландскому университетскому",
       "Не меньше 12 кредитов математики и 12 кредитов теоретической CS, программирование",
@@ -1215,6 +1258,7 @@ window.PROGRAMS = [
     uni: "Eindhoven University of Technology (TU/e)", top: false,
     programs: [{ name: "MSc Computer Science and Engineering (2 года)", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "Правило «минимум 4 года» на сайте TU/e указано только для Индии.",
     requirements: [
       "С иностранным дипломом по CS — решение приёмной комиссии",
       "Недостающих кредитов должно быть не больше 15"
@@ -1244,6 +1288,7 @@ window.PROGRAMS = [
     uni: "Monash University", top: true,
     programs: [{ name: "Master of Artificial Intelligence (1,5–2 года)", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "Нужен бакалавр «или эквивалент»; с 3-летним дипломом магистратура может быть длиннее.", deg3Src: { t: "Monash — уровни входа", u: "https://www.monash.edu/admissions/entry-requirements/graduate-courses" },
     requirements: [
       "Уровень 2 (1,5 года): IT-бакалавриат со средним баллом credit (60%)",
       "Уровень 1 (2 года): любой бакалавриат со средним баллом 60%",
@@ -1262,6 +1307,7 @@ window.PROGRAMS = [
     uni: "UNSW Sydney", top: true,
     programs: [{ name: "Master of Information Technology (2 года)", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "Нужен признанный бакалавр или эквивалент; для Казахстана правило не опубликовано.",
     requirements: [
       "Бакалавриат по CS / IT / AI со средневзвешенным баллом от 65%",
       "Старт в Term 1, 2 или 3"
@@ -1279,6 +1325,7 @@ window.PROGRAMS = [
     uni: "The University of Queensland", top: false,
     programs: [{ name: "Master of Computer Science (1,5 года)", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "Нужен бакалавр; эквивалент считают по стране, для Казахстана правило не опубликовано.",
     requirements: [
       "Бакалавриат по CS или software engineering",
       "GPA 5.0 по 7-балльной шкале UQ",
@@ -1311,6 +1358,7 @@ window.PROGRAMS = [
     uni: "The University of Melbourne", top: true,
     programs: [{ name: "Master of Computer Science (2 года)", best: true }],
     funding: "paid", bolashak: true, moi: "no",
+    deg3: "likely", deg3Note: "Нужен бакалавр (AQF 7, в Австралии — 3 года) или эквивалент; для Казахстана правило не опубликовано.",
     requirements: [
       "Профильный бакалавриат со средним баллом WAM 75% (по шкале Мельбурна)",
       "Не менее 25 кредитов университетской математики или статистики",
@@ -1490,36 +1538,35 @@ window.PLAN = [
     "Договориться о 2–3 рекомендациях (научрук, преподаватель ML, руководитель практики)",
     "Выбрать 2 программы Stipendium Hungaricum и начать заявку",
     "Уточнить срок номинации у казахстанской стороны (МНВО / Центр международных программ)",
-    "Arizona State: подать до приоритетного срока 31.12 (если успеваете)"
+    "Запросить в AITU справку об объёме программы в ECTS (нужно для NYU Tandon и болонских вузов) и Diploma Supplement",
+    "Написать в BU (GRS), Pittsburgh (SCI) и Iowa State: принимают ли 3-летний бакалавриат AITU (Казахстан — участник Болонского процесса)"
   ]},
   { month: "Январь 2027", items: [
     "Сдать IELTS как можно раньше в январе",
     "05.01 — Oregon State (приоритетный срок; если IELTS не готов — уточнить у вуза)",
     "15.01 — Stipendium Hungaricum (ELTE / Debrecen / Szeged, с декларацией о дипломе)",
-    "15.01 — Boston University (приоритетный), UIC (рекомендуемый), KTH, UCF, Ohio State, Arizona; Houston и Texas Tech (оценка)",
+    "15.01 — Boston University (приоритетный), UIC (рекомендуемый), UCF, Arizona; Houston и Texas Tech (оценка) — у этих вузов правило про 3-летний диплом сначала уточнить",
     "19.01 — University of Helsinki",
-    "26.01 — UC Santa Cruz (нужен IELTS 7)",
     "31.01 — Radboud (если нужна стипендия вуза)",
-    "31.01 — Western, Master of Data Analytics (оценка)",
     "Решить про GRE для UIC; при необходимости сдать до февраля",
     "Зарегистрироваться на КАЗТЕСТ / Qazaq Resmi Test (B1) для «Болашака»",
     "Выложить проекты на GitHub (CV-распознавание, AI-перевод видео) — ссылка в CV"
   ]},
   { month: "Февраль 2027", items: [
-    "01.02 — University of Pisa; Rutgers (оценка)",
+    "01.02 — University of Pisa",
     "04.02 — Glasgow, раунд 3",
-    "15.02 — UIC (финальный), NYU Tandon, Johns Hopkins; Western MSc CS и Pittsburgh (оценка)",
+    "15.02 — UIC (финальный), NYU Tandon, Johns Hopkins; Pittsburgh (оценка)",
     "20.02 — Türkiye Bursları (оценка)"
   ]},
   { month: "Март 2027", items: [
-    "01.03 — Indiana University, Padova (Call Two), RWTH, Calgary MDSA (оценка)",
+    "01.03 — Indiana University, Padova (Call Two), RWTH",
     "15.03 — Boston University (финальный), George Mason",
     "Сдать КАЗТЕСТ / Qazaq Resmi Test"
   ]},
   { month: "Апрель–май 2027", items: [
     "Ответы вузов; собеседования Stipendium Hungaricum",
-    "01.04 — Leiden, VU Amsterdam, Radboud; Dalhousie (оценка)",
-    "01.05 — Syracuse; Twente и TU/e (оценка); 15.05 — Sapienza (оценка)",
+    "01.04 — Leiden, VU Amsterdam, Radboud",
+    "01.05 — Syracuse; Twente (сначала пройти eligibility check) и TU/e (оценка); 15.05 — Sapienza (оценка)",
     "Подать в Aberdeen и Loughborough (UK, высокие шансы) сразу после IELTS",
     "Собрать безусловные офферы для «Болашака»; уточнить в Центре «Болашак» сроки приёма"
   ]},
